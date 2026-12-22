@@ -59,7 +59,7 @@ export function Footer() {
             <Link href="/" className="brand q" aria-label="renyou, home">reny<b>o</b>u</Link>
             <p>Every great story begins with a hello.</p>
             <p>{config.company}<br />{config.address}</p>
-            <p>Grievance officer: {config.grievanceOfficer}<br /><a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
+            <p><a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
             <Badges />
           </div>
           <nav aria-label="Renyou">

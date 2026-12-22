@@ -24,7 +24,7 @@ export default function V2() {
       <ScrollFx scope=".v2" />
       <V2Nav ctaLabel={c.label} />
       <Stage steps={steps} tagline={tagline} ctaLabel={c.label} ctaHref="#join"
-        sub="You talk first, on a short anonymous call. Names and photos come later, only if you both choose." />
+        sub="You start with a short voice-first call. Names and photos come later, only if you both choose." />
 
       <section className="v2-sec vars-light v2-story" id="story" aria-labelledby="v2-story-t">
         <p className="v2-eyebrow" id="v2-story-t">Why voice first</p>
@@ -79,12 +79,12 @@ export default function V2() {
           <div className="v2-plan" data-rise-item>
             <h3 className="q">Free</h3>
             <p className="v2-price q">₹0</p>
-            <ul><li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of anonymous calls every day</li><li><Icon name="tick" size={20} sw={2} />{free.matchMinutes} minutes with each match</li></ul>
+            <ul><li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of voice-first calls every day</li><li><Icon name="tick" size={20} sw={2} />{free.matchMinutes} minutes with each match</li></ul>
           </div>
           <div className="v2-plan plus" data-rise-item>
             <h3 className="q">Renyou Plus</h3>
             <p className="v2-price q">₹{plus.price} <small>/ {plus.period}</small></p>
-            <ul><li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of anonymous calls every day</li><li><Icon name="tick" size={20} sw={2} />{plus.matchMinutes} minutes with each match</li></ul>
+            <ul><li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of voice-first calls every day</li><li><Icon name="tick" size={20} sw={2} />{plus.matchMinutes} minutes with each match</li></ul>
           </div>
         </div>
         <p className="fine" style={{ fontSize: 14 }}>Prices include GST.</p>

@@ -10,7 +10,8 @@ import Split from "@/components/fx/Split";
 type Step = { key: string; title: string; text: string };
 
 // The five screens the phone shows, drawn on a canvas: a hello screen, then one per step.
-function drawScreen(i: number, font: string) {
+// V4's phone stage shows the same screens.
+export function drawScreen(i: number, font: string) {
   const W = 512, H = 1060, c = document.createElement("canvas");
   c.width = W; c.height = H;
   const x = c.getContext("2d")!;
@@ -35,7 +36,7 @@ function drawScreen(i: number, font: string) {
     x.globalAlpha = 1; x.beginPath(); x.arc(W / 2, 430, 26, 0, 7); x.fill();
     title("Finding someone", 720); title("to say hello to", 772); small("Renyou Hour is live", 830);
   } else if (i === 2) {
-    small("Anonymous call", 300); bars(450, [90, 170, 120, 220, 150, 240, 110, 180, 80]);
+    small("Voice-first call", 300); bars(450, [90, 170, 120, 220, 150, 240, 110, 180, 80]);
     title("1:47", 660, 84); small("No names. No photos. Just talk.", 730);
   } else if (i === 3) {
     title("How did that feel?", 290);

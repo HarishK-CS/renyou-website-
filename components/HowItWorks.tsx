@@ -47,7 +47,7 @@ export default function HowItWorks({ steps }: { steps: readonly Step[] }) {
               <p className="s">Renyou Hour is live</p>
             </div>
             <div className={`scr ${on === 1 ? "on" : ""}`}>
-              <p className="s">Anonymous call</p>
+              <p className="s">Voice-first call</p>
               <div className="eq"><i /><i /><i /><i /><i /><i /><i /></div>
               <p className="timer q">{mm}:{ss}</p>
               <p className="s">No names. No photos. Just talk.</p>

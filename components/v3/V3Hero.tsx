@@ -79,7 +79,7 @@ export default function V3Hero({ chips }: { chips: string[] }) {
       <div className="v3-hero-in">
         <p className="v3-chip v3-in"><span className="v3-live" aria-hidden="true" />Opening in Bengaluru first</p>
         <h1 id="v3-h1" className="v3-h1 q"><Split text="Fall for a voice." chars /><br /><span className="out"><Split text="Then a face." chars /></span></h1>
-        <p className="v3-lead v3-in">Renyou is a voice-first dating app for India. You talk first, on a short anonymous call. No names or photos until you both choose.</p>
+        <p className="v3-lead v3-in">Renyou is a voice-first dating app for India. You start with a short voice-first call. No names or photos until you both choose.</p>
         <div className="v3-in"><QuickJoin id="v3-phone" /></div>
         <ul className="v3-chips v3-in">{chips.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>

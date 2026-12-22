@@ -22,7 +22,7 @@ export default function Safety() {
         <h2 className="q">Before your first call</h2>
         <p>You take a selfie with a pose we show you. A real person on our team checks it before you can join a call. Renyou is for adults aged 18 and over, with an Indian mobile number.</p>
         <h2 className="q">During a call</h2>
-        <p>An anonymous call shows no names and no photos. You can end a call at any moment, and you can report or block the person from the call screen.</p>
+        <p>A voice-first call shows no names and no photos. You can end a call at any moment, and you can report or block the person from the call screen.</p>
         <h2 className="q">After a call</h2>
         <p>You each choose “Felt a spark” or “Not my vibe”. Your profile opens to the other person only if you both felt a spark. We show your city, never your exact location.</p>
         <h2 className="q">If something feels off</h2>

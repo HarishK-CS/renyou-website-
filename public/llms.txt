@@ -1,6 +1,6 @@
 # Renyou
 
-> Renyou is a voice-first anonymous dating app for adults in India. Verified people are matched without names or photos, talk on a short voice call, and reveal who they are only when both choose. Bengaluru first. English at launch.
+> Renyou is a voice-first dating app for adults in India. Verified people are matched without names or photos, talk on a short voice call, and reveal who they are only when both choose. Bengaluru first. English at launch.
 
 - [Home](https://renyou.in/): what Renyou is and how it works
 - [Help](https://renyou.in/help): questions and answers about calls, matching, Renyou Hour, plans, cities and accounts

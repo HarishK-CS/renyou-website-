@@ -117,12 +117,12 @@ export default function V3() {
         <div className="v3-plans" data-rise>
           <div className="v3-plan" data-rise-item>
             <h3 className="q">Free</h3><p className="pr q">₹0</p>
-            <ul><li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of anonymous calls every day</li><li><Icon name="tick" size={20} sw={2} />{free.matchMinutes} minutes with each match</li></ul>
+            <ul><li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of voice-first calls every day</li><li><Icon name="tick" size={20} sw={2} />{free.matchMinutes} minutes with each match</li></ul>
             <a className="v3-ghost" href="#join">{c.label}</a>
           </div>
           <div className="v3-plan plus" data-rise-item>
             <h3 className="q">Renyou Plus</h3><p className="pr q">₹{plus.price} <small>/ {plus.period}</small></p>
-            <ul><li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of anonymous calls every day</li><li><Icon name="tick" size={20} sw={2} />{plus.matchMinutes} minutes with each match</li></ul>
+            <ul><li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of voice-first calls every day</li><li><Icon name="tick" size={20} sw={2} />{plus.matchMinutes} minutes with each match</li></ul>
             <a className="v3-btn" href="#join">{c.label}</a>
           </div>
         </div>

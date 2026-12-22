@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, u
 import { useState } from "react";
 
 const cards = [
-  { t: "How did that feel?", s: "After every anonymous call, you each choose. Nobody sees your answer unless you both felt a spark." },
+  { t: "How did that feel?", s: "After every voice-first call, you each choose. Nobody sees your answer unless you both felt a spark." },
   { t: "No rush.", s: "Take a moment. You can think about the conversation before you decide." },
   { t: "Both felt a spark?", s: "Then it's a match. You see each other's profiles and can chat and call." },
 ];

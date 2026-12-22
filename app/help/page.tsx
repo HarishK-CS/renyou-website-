@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import { config, help } from "@/content/site";
 
-export const metadata: Metadata = { title: "Help", description: "Answers about Renyou: what it is, anonymous calls, matching, Renyou Hour, plans, cities, verification, reporting, refunds and deleting your account.", alternates: { canonical: "/help" } };
+export const metadata: Metadata = { title: "Help", description: "Answers about Renyou: what it is, voice-first calls, matching, Renyou Hour, plans, cities, verification, reporting, refunds and deleting your account.", alternates: { canonical: "/help" } };
 
 // Plain question-and-answer text: each question is a heading and each answer starts with a direct reply.
 export default function Help() {

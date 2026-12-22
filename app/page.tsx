@@ -27,7 +27,7 @@ export default function Home() {
             <h1 id="hero-title" className="q" aria-label={tagline}>
               {tagline.split(" ").map((w) => <span key={n} aria-hidden="true"><span className="w" style={{ animationDelay: `${0.15 + n++ * 0.07}s` }}>{w}</span>{" "}</span>)}
             </h1>
-            <p className="sub">Renyou is a voice-first dating app for India. You talk first, on a short anonymous call. Names and photos come later, only if you both choose.</p>
+            <p className="sub">Renyou is a voice-first dating app for India. You start with a short voice-first call. Names and photos come later, only if you both choose.</p>
             <ul className="chips">
               <li>Every profile checked by a person</li>
               <li>18+ only</li>
@@ -146,7 +146,7 @@ export default function Home() {
               <div><h3 className="q">Free</h3><p className="lead" style={{ fontSize: 15 }}>Everything you need to say hello.</p></div>
               <p className="price q">₹0</p>
               <ul className="ticks">
-                <li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of anonymous calls every day</li>
+                <li><Icon name="tick" size={20} sw={2} />{free.blindMinutes} minutes of voice-first calls every day</li>
                 <li><Icon name="tick" size={20} sw={2} />{free.matchMinutes} minutes with each match</li>
               </ul>
             </div></div>
@@ -154,7 +154,7 @@ export default function Home() {
               <div><h3 className="q">Renyou Plus</h3><p className="lead" style={{ fontSize: 15 }}>More time for the conversations you love.</p></div>
               <p className="price q">₹{plus.price} <small>/ {plus.period}</small></p>
               <ul className="ticks">
-                <li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of anonymous calls every day</li>
+                <li><Icon name="tick" size={20} sw={2} />{plus.blindMinutes} minutes of voice-first calls every day</li>
                 <li><Icon name="tick" size={20} sw={2} />{plus.matchMinutes} minutes with each match</li>
               </ul>
             </div></div>

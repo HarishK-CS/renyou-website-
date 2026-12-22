@@ -123,24 +123,25 @@ export default function Story() {
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
         });
         // First the hero scrolls away and the backdrop arrives, then the heading shows while the phone
-        // rises and turns to face you. The steps start at START.
-        const START = 3;
+        // rises and turns to face you. The steps start at START, one every STEP. The whole timeline is
+        // spread over the section's height (v4.css), so shorter numbers here mean fewer scrolls.
+        const START = 2.3, STEP = 1;
         tl.to(P, { peek: 0, duration: 1.3, ease: "power1.inOut" }, 0)
           .to(".story-bg", { autoAlpha: 1, duration: 0.5 }, 0.7)
-          .fromTo(".story-intro", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.3)
-          .to(".story-intro", { autoAlpha: 0, y: -90, duration: 0.4, ease: "power2.in" }, 2)
-          .to(P, { y: 0, s: 1, rx: 0, ry: Math.PI * 2, rz: 0, duration: 1.7, ease: "power1.inOut" }, 1.3);
+          .fromTo(".story-intro", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.3)
+          .to(".story-intro", { autoAlpha: 0, y: -90, duration: 0.3, ease: "power2.in" }, 1.85)
+          .to(P, { y: 0, s: 1, rx: 0, ry: Math.PI * 2, rz: 0, duration: 1, ease: "power1.inOut" }, 1.3);
         chs.forEach((ch, i) => {
-          const at = START + i * 2, dir = i % 2 ? -1 : 1;
-          tl.to(P, { x: dir, ry: `+=${Math.PI * 2}`, lean: -dir * 0.42, duration: 1, ease: "power1.inOut" }, at)
-            .to(P, { shot: i + 1, duration: 0.02 }, at + 0.5)
-            .fromTo(ch, { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, at + 0.5)
-            .to(ch, { autoAlpha: 0, y: -70, duration: 0.4, ease: "power2.in" }, at + 1.6);
+          const at = START + i * STEP, dir = i % 2 ? -1 : 1;
+          tl.to(P, { x: dir, ry: `+=${Math.PI * 2}`, lean: -dir * 0.42, duration: 0.6, ease: "power1.inOut" }, at)
+            .to(P, { shot: i + 1, duration: 0.02 }, at + 0.3)
+            .fromTo(ch, { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, at + 0.3)
+            .to(ch, { autoAlpha: 0, y: -70, duration: 0.2, ease: "power2.in" }, at + 0.8);
         });
-        const end = START + chs.length * 2;
-        tl.to(P, { x: 0, lean: 0, duration: 0.5, ease: "power2.inOut" }, end)
-          .to(P, { s: 6, duration: 0.7, ease: "power2.in" }, end + 0.4)
-          .to(".story-flash", { autoAlpha: 1, duration: 0.35 }, end + 0.8);
+        const end = START + chs.length * STEP;
+        tl.to(P, { x: 0, lean: 0, duration: 0.4, ease: "power2.inOut" }, end)
+          .to(P, { s: 6, duration: 0.5, ease: "power2.in" }, end + 0.3)
+          .to(".story-flash", { autoAlpha: 1, duration: 0.3 }, end + 0.55);
       }, el);
 
       // A slight lean towards the pointer, drawn only when it moves.

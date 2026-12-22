@@ -3,7 +3,7 @@ import { Inter, Quicksand } from "next/font/google";
 import Header from "@/components/Header";
 import Motion from "@/components/Motion";
 import NavDebug from "@/components/NavDebug";
-import OnlyV1 from "@/components/fx/VersionChrome";
+import OnlyV1, { V4Or } from "@/components/fx/VersionChrome";
 import { Footer } from "@/components/Bits";
 import { config, cta, tagline } from "@/content/site";
 import "./globals.css";
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">Skip to content</a>
         <OnlyV1><Header ctaLabel={c.label} ctaHref={c.href} /></OnlyV1>
         <main id="content">{children}</main>
-        <Footer />
+        <V4Or v4={<Footer base="/v4" />}><Footer /></V4Or>
         <Motion />
         {process.env.NEXT_PUBLIC_DEBUG_UI === "1" && <NavDebug />}
       </body>

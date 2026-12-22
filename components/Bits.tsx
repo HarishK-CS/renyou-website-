@@ -50,13 +50,14 @@ export function Badges() {
   );
 }
 
-export function Footer() {
+// `base` is "/v4" on the V4 draft, so its footer stays inside V4's own pages.
+export function Footer({ base = "" }: { base?: string }) {
   return (
     <footer className="ftr">
       <div className="wrap">
         <div className="ftr-in">
           <div className="co">
-            <Link href="/" className="brand q" aria-label="renyou, home">reny<b>o</b>u</Link>
+            <Link href={base || "/"} className="brand q" aria-label="renyou, home">reny<b>o</b>u</Link>
             <p>Every great story begins with a hello.</p>
             <p>{config.company}<br />{config.address}</p>
             <p><a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
@@ -65,23 +66,23 @@ export function Footer() {
           <nav aria-label="Renyou">
             <h4>Renyou</h4>
             <ul>
-              <li><Link href="/#how">How it works</Link></li>
-              <li><Link href="/safety">Safety</Link></li>
-              <li><Link href="/plans">Plans</Link></li>
-              <li><Link href="/help">Help</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-              <li><Link href="/delete-account">Delete account</Link></li>
+              <li><Link href={base ? `${base}#story` : "/#how"}>How it works</Link></li>
+              <li><Link href={`${base}/safety`}>Safety</Link></li>
+              <li><Link href={`${base}/plans`}>Plans</Link></li>
+              <li><Link href={`${base}/help`}>Help</Link></li>
+              <li><Link href={`${base}/contact`}>Contact</Link></li>
+              <li><Link href={`${base}/delete-account`}>Delete account</Link></li>
             </ul>
           </nav>
           <nav aria-label="Policies">
             <h4>Policies</h4>
-            <ul>{policies.slice(0, 6).map((p) => <li key={p.slug}><Link href={`/legal/${p.slug}`}>{p.title}</Link></li>)}</ul>
+            <ul>{policies.slice(0, 6).map((p) => <li key={p.slug}><Link href={`${base}/legal/${p.slug}`}>{p.title}</Link></li>)}</ul>
           </nav>
           <nav aria-label="More policies">
             <h4>More</h4>
             <ul>
-              {policies.slice(6).map((p) => <li key={p.slug}><Link href={`/legal/${p.slug}`}>{p.title}</Link></li>)}
-              <li><Link href="/legal">All policies</Link></li>
+              {policies.slice(6).map((p) => <li key={p.slug}><Link href={`${base}/legal/${p.slug}`}>{p.title}</Link></li>)}
+              <li><Link href={`${base}/legal`}>All policies</Link></li>
             </ul>
           </nav>
         </div>

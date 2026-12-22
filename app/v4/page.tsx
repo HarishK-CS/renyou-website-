@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { Icon } from "@/components/Bits";
 import Faq from "@/components/Faq";
 import BetaForm from "@/components/v4/BetaForm";
+import PlanGrid from "@/components/v4/PlanGrid";
 import Story from "@/components/v4/Story";
 import V4Fx from "@/components/v4/V4Fx";
-import { config, faqs, safety } from "@/content/site";
+import { jakarta } from "@/components/v4/font";
+import { faqs, safety } from "@/content/site";
 import "./v4.css";
-
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: "Renyou · Meet on voice" },
@@ -46,16 +45,6 @@ const movSteps = [
 ];
 
 export default function V4() {
-  const { free, plus } = config.plans;
-  // What Renyou Plus adds, worded as in the app.
-  const plusPerks = [
-    `${plus.blindMinutes} minutes of voice-first calls every day (instead of ${free.blindMinutes})`,
-    `${plus.matchMinutes} minutes with each match (instead of ${free.matchMinutes})`,
-    "Your daily time starts fresh the moment you buy",
-    "Time already spent with each match is kept — the higher limit applies at once",
-    "Top-ups still work on top of Renyou Plus",
-  ];
-  const spark = <svg className="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M46 10Q50 46 86 50Q50 54 46 90Q42 54 6 50Q42 46 46 10Z" /><path d="M82 8Q83 18 93 19Q83 20 82 30Q81 20 71 19Q81 18 82 8Z" /></svg>;
   const chips = (tags: string[]) => tags.concat(tags).map((t, i) => <span key={i} className={`hchip ${solid.has(t) ? "solid" : ""}`}>{t}</span>);
   return (
     <div className={`v4 ${jakarta.variable}`}>
@@ -136,7 +125,7 @@ export default function V4() {
               </li>
             ))}
           </ul>
-          <p className="note rin"><Link href="/safety">How we keep you safe</Link></p>
+          <p className="note rin"><Link href="/v4/safety">How we keep you safe</Link></p>
         </div>
       </section>
 
@@ -144,32 +133,7 @@ export default function V4() {
         <div className="wrap">
           <h2 className="rin">Start free. <span className="t2">Talk longer with Plus.</span></h2>
           <p className="sub rin">Renyou is free to use. Upgrade to Renyou Plus and keep the conversations going.</p>
-          <div className="xplan-grid">
-            <article className="xplan free rin">
-              <h3>Free</h3>
-              <p className="line">For saying your first hello</p>
-              <p className="price">₹0</p>
-              <p className="fine">Free to use.</p>
-              <ul>
-                <li>{free.blindMinutes} minutes of voice-first calls every day</li>
-                <li>{free.matchMinutes} minutes with each match</li>
-              </ul>
-              <a href="#join" className="xbtn btn-glass">Get early access</a>
-            </article>
-            {[...plus.offers].reverse().map((o) => (
-              <article key={o.months} className={`xplan rin ${o.best ? "best" : ""}`}>
-                {o.best && <span className="badge">Best value</span>}
-                <h3>{spark}{o.months} Month Renyou Plus</h3>
-                <p className="line">{o.line}</p>
-                <p className="price">₹{o.price} <small>{o.per}</small></p>
-                <p className="fine">Introductory price. It may change later.</p>
-                {!o.best && <p className="fine same">Same features as the {plus.offers[0].months} month plan.</p>}
-                <ul>{plusPerks.map((t) => <li key={t}>{t}</li>)}</ul>
-                <a href="#join" className={`xbtn ${o.best ? "btn-primary" : "btn-glass"}`}>Get early access</a>
-              </article>
-            ))}
-          </div>
-          <p className="note rin">Prices include GST.</p>
+          <PlanGrid />
         </div>
       </section>
 
@@ -193,7 +157,7 @@ export default function V4() {
           <div>
             <h2 className="rin">Good questions, <span className="t2">straight answers.</span></h2>
             <p className="sub rin">The short version of what people ask us most.</p>
-            <p className="note rin"><Link href="/help">Visit the Help centre</Link></p>
+            <p className="note rin"><Link href="/v4/help">Visit the Help centre</Link></p>
           </div>
           <div className="rin"><Faq items={faqs} /></div>
         </div>

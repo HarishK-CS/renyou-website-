@@ -1,7 +1,7 @@
 "use client";
 // The beta waitlist form: name and email, sent to the same list as the form on renyou.in.
 // Each field is checked when you leave it and again when you send.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const API = "https://api.renyou.in";
 
@@ -25,6 +25,8 @@ export default function BetaForm() {
   const [failed, setFailed] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  // After signing up, bring the confirmation into view.
+  useEffect(() => { if (done) document.querySelector(".join-card")?.scrollIntoView({ block: "center" }); }, [done]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

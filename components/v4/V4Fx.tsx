@@ -13,6 +13,10 @@ export default function V4Fx() {
     const hasIO = "IntersectionObserver" in window;
     const nav = root.querySelector<HTMLElement>("#xnav");
     const hero = root.querySelector<HTMLElement>("#top");
+    const story = root.querySelector<HTMLElement>(".story");
+    const inner = root.querySelector<HTMLElement>(".xh-inner");
+    // Small screens, upright or on their side: the same line the phone stage draws (Story.tsx).
+    const stacked = window.matchMedia("(max-width:820px),(max-height:520px)");
     const heroMedia = root.querySelector<HTMLElement>("#xhMedia");
     const progress = root.querySelector<HTMLElement>("#xprogress");
     const observers: IntersectionObserver[] = [];
@@ -20,10 +24,16 @@ export default function V4Fx() {
     const frame = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + "%";
-      if (nav && hero) nav.classList.toggle("solid", window.scrollY > hero.offsetHeight - 90);
+      // The header gets its backing once the page text would run under it: past the phone stage on the
+      // home page (and while the hero text passes, on a small screen), past the heading on the others.
+      if (nav && story && inner) {
+        const r = story.getBoundingClientRect();
+        const passingHero = stacked.matches && window.scrollY > inner.offsetTop - 60 && r.top > 0;
+        nav.classList.toggle("solid", passingHero || r.bottom < 80);
+      } else if (nav && hero) nav.classList.toggle("solid", window.scrollY > hero.offsetHeight - 90);
       // The hero photo scales into a rounded card as the first screen scrolls away.
       if (heroMedia && hero && !reduce) {
-        const hp = clamp(window.scrollY / hero.offsetHeight, 0, 1);
+        const hp = stacked.matches ? 0 : clamp(window.scrollY / hero.offsetHeight, 0, 1);
         heroMedia.style.transform = `scale(${(1 - hp * 0.16).toFixed(4)})`;
         heroMedia.style.borderRadius = (hp * 46).toFixed(1) + "px";
       }

@@ -104,11 +104,6 @@
   .story-ch p { font-size: clamp(16px,1.4vw,19px); line-height: 1.55; color: rgba(255,255,255,.74); margin: 16px 0 0; }
   .story-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; visibility: hidden; pointer-events: none; }
   @media (max-width: 820px) {
-    /* Shorter still on a phone, where each swipe moves less: about one swipe a step. */
-    .story { height: 400vh; }
-    .story-anchor { top: 50vh; }
-    .story-intro { padding-top: 13vh; }
-    .story-ch.l, .story-ch.r { left: 20px; right: 20px; width: auto; top: auto; bottom: 6vh; margin: 0; text-align: center; }
     .story-ch b { font-size: 16px; }
     .story-ch h3 { font-size: clamp(28px,8vw,40px); margin-top: 6px; }
     .story-ch p { font-size: 15.5px; margin-top: 10px; }
@@ -368,7 +363,6 @@
   /* Tablets held upright: the step text moves up to sit under the phone, in a readable column,
      and the safety cards go two across. */
   @media (min-width: 600px) and (max-width: 820px) {
-    .story-ch.l, .story-ch.r { bottom: 16vh; left: calc(50% - min(280px, 43vw)); right: auto; width: min(560px, 86vw); }
     .xsafe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .xsafe-grid li:last-child { grid-column: span 2; }
   }
@@ -387,8 +381,6 @@
   @media (max-height: 520px) {
     .xhero { height: auto; min-height: 100vh; min-height: 100dvh; padding: 84px 0 40px; }
     .store-row { display: none; }
-    .story { margin-top: 0; background: var(--night); }
-    .story-bg { opacity: 1; visibility: visible; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -462,3 +454,56 @@
     .xtable th, .xtable td { padding: 13px 12px; }
   }
 }
+
+/* ── SMALL SCREENS, HEADER BACKING, #MOV ─────────────────────────────── */
+
+/* Phones, tablets and sideways phones: the 3D phone gets its own section below the header photo
+   instead of being layered on top of it, with the heading and phone already in place. */
+@media (max-width: 820px), (max-height: 520px) {
+  .v4 .story { height: 360vh; margin-top: 0; background: var(--night); }
+  .v4 .story-bg { opacity: 1 !important; visibility: visible !important; }
+  .v4 .story-anchor { top: 6vh; }
+  .v4 .story.flat { height: auto; }
+  .v4 .story-intro { padding-top: 76px; opacity: 1; visibility: visible; }
+}
+
+/* Logo and button bar: a solid background once you scroll past the header photo, so the logo no
+   longer prints over the page text. */
+.v4 .xnav { transition: background .3s, box-shadow .3s; }
+.v4 .xnav.solid { padding-top: 10px; padding-bottom: 10px; background: #0b0f1ce0; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 #ffffff14; }
+.v4 section[id] { scroll-margin-top: 56px; }
+.v4 #top { scroll-margin-top: 0; }
+
+/* The big white #MOV headline was being overridden by the smaller h2 style. */
+.v4 .mov h2.mov-tag { color: #fff; letter-spacing: -.05em; line-height: .9; margin-top: clamp(8px,1.4vh,20px); font-size: clamp(52px,11vh,150px); }
+@media (max-width: 600px) { .v4 .mov h2.mov-tag { font-size: clamp(64px,25vw,120px); } }
+
+/* Sideways phones: shorter header, and text beside the 3D phone, not over it. */
+@media (max-height: 520px) {
+  .v4 .xhero { padding: 70px 0 28px; }
+  .v4 .xh-inner { padding-top: 0; }
+  .v4 .xh-eyebrow { margin-bottom: 14px; }
+  .v4 .xh-title { font-size: clamp(40px,8vw,64px); }
+  .v4 .xh-title br { display: none; }
+  .v4 .xh-title .t2 { margin-left: .22em; }
+  .v4 .xh-sub { margin-top: 12px; font-size: 16px; }
+  .v4 .xh-cta { margin-top: 20px; }
+  .v4 .story-intro { padding-top: 64px; }
+  .v4 .story-intro h2 { font-size: 28px; }
+  .v4 .story:not(.flat) .story-ch { inset: 26% auto auto auto; width: min(38vw,400px); margin: 0; text-align: left; }
+  .v4 .story:not(.flat) .story-ch.l { left: 7vw; }
+  .v4 .story:not(.flat) .story-ch.r { right: 7vw; }
+  .v4 .story-ch h3 { font-size: 28px; margin-top: 4px; }
+  .v4 .story-ch p { font-size: 15px; margin-top: 8px; }
+}
+
+/* Upright phones and tablets: story text sits beside the 3D phone, and the two swap sides at each
+   step, like on desktop. */
+@media (max-width: 820px) and (min-height: 521px) {
+  .v4 .story:not(.flat) .story-ch { display: flex; flex-direction: column; justify-content: center; width: 43vw; margin: 0; text-align: left; }
+  .v4 .story:not(.flat) .story-ch.l { inset: 0 auto 0 5vw; }
+  .v4 .story:not(.flat) .story-ch.r { inset: 0 3vw 0 auto; }
+  .v4 .story:not(.flat) .story-ch h3 { font-size: clamp(24px,7vw,46px); margin-top: 6px; }
+  .v4 .story:not(.flat) .story-ch p { font-size: clamp(14px,3.9vw,20px); line-height: 1.5; margin-top: 10px; }
+}
+@media (max-width: 360px) and (min-height: 521px) { .v4 .story-intro { padding-top: 72px; } .v4 .story-intro h2 { font-size: 25px; } }

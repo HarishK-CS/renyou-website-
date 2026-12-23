@@ -70,16 +70,21 @@ export default function Story() {
       const rim = new THREE.PointLight(0xff5e80, 60, 30); rim.position.set(-4, 1.5, -3); scene.add(rim);
       const rim2 = new THREE.PointLight(0x2dd4bf, 40, 30); rim2.position.set(4, -3, -2); scene.add(rim2);
 
+      // narrow: an upright phone or tablet. stacked: any small screen, upright or on its side. There the
+      // stage is its own section under the hero (v4.css), with the heading and phone already in place.
+      const narrow = window.matchMedia("(max-width:820px) and (min-height:521px)");
+      const stacked = window.matchMedia("(max-width:820px),(max-height:520px)");
+
       // Everything the scroll controls lives in this one object.
       // peek is 1 while the phone waits under the hero, and 0 once it has risen clear of it.
       const P = { x: 0, y: -3.25, s: 1.18, rx: -0.95, ry: -0.5, rz: 0.12, shot: 0, lean: 0, peek: 1 };
       const inner = document.querySelector<HTMLElement>(".v4 .xh-inner");
       let mobile = false, shown = -1, mx = 0, my = 0, drop = 0;
       const render = () => {
-        const k = mobile ? 0.6 : 1;
-        // P.x is -1..1: how far to one side. On a narrow screen the phone stays centred, above the words.
-        const side = mobile ? 0 : Math.min(2.3, (camera.aspect * 5.9) / 4);
-        phone.position.set(P.x * side, P.y + P.peek * drop + (mobile ? 0.95 * Math.min(1, P.shot) : 0), 0);
+        const k = mobile ? Math.min(0.66, 1.22 * camera.aspect) : 1;
+        // P.x is -1..1: how far to one side. The phone and the words swap sides at each step.
+        const side = mobile ? 1.475 * camera.aspect : Math.min(2.3, (camera.aspect * 5.9) / 4);
+        phone.position.set(P.x * side, P.y + P.peek * drop, 0);
         phone.scale.setScalar(P.s * k);
         phone.rotation.set(P.rx + my * 0.06, P.ry + P.lean + mx * 0.1, P.rz);
         const idx = Math.max(0, Math.min(4, Math.round(P.shot)));
@@ -89,11 +94,11 @@ export default function Story() {
       const resize = () => {
         const r = cv.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        mobile = r.width < 820;
+        mobile = narrow.matches;
         // How far to lower the waiting phone so its top edge sits just under the hero's buttons,
         // while always leaving a little of it showing. The screen is 5.9 units tall to the camera.
         const edge = inner ? Math.min(inner.offsetTop + inner.offsetHeight + 28, r.height - 72) : 0;
-        drop = Math.min(0, (r.height / 2 - edge) * (5.9 / r.height) - (-3.25 + 2.4 * (mobile ? 0.6 : 1)));
+        drop = stacked.matches ? 0 : Math.min(0, (r.height / 2 - edge) * (5.9 / r.height) - (-3.25 + 2.4));
         renderer.setSize(r.width, r.height, false);
         camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
         render();
@@ -109,11 +114,22 @@ export default function Story() {
       }
       resize();
 
-      const ctx = gsap.context(() => {
+      // Where the phone sits on a narrow screen while the heading is up: just below it.
+      const introY = () => {
+        const h = el.querySelector<HTMLElement>(".story-intro h2");
+        if (!h) return 0;
+        return Math.max(0, 2.95 - ((h.offsetTop + h.offsetHeight + 26) / cv.clientHeight) * 5.9 - 2.36 * Math.min(0.66, 1.22 * camera.aspect));
+      };
+      const POSE = { ...P };
+      let ctx: { revert(): void };
+      const build = () => {
+        Object.assign(P, POSE, stacked.matches ? { y: mobile ? introY() : -0.95, s: mobile ? 1 : 0.74, rx: 0, rz: 0, peek: 0 } : null);
+        render();
+        ctx = gsap.context(() => {
         const chs = gsap.utils.toArray<HTMLElement>(".story-ch");
         const tl = gsap.timeline({
           defaults: { ease: "none" }, onUpdate: render,
-          scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: el, start: () => (stacked.matches ? "top 45%" : "top top"), end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
         });
         // In the first scroll the backdrop arrives over the hero, the heading shows, and the phone rises
         // and turns to face you. The steps start at START, one every STEP. The whole timeline is spread
@@ -121,11 +137,11 @@ export default function Story() {
         const START = 1.2, STEP = 1;
         tl.to(P, { peek: 0, duration: 0.6, ease: "power1.inOut" }, 0)
           .to(".story-bg", { autoAlpha: 1, duration: 0.4 }, 0.3)
-          .fromTo(".story-intro", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.5)
+          .fromTo(".story-intro", stacked.matches ? { autoAlpha: 1, y: 0 } : { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.5)
           .to(".story-intro", { autoAlpha: 0, y: -90, duration: 0.25, ease: "power2.in" }, START)
           // On a wide screen the phone first stops smaller and lower, clear of the heading above it,
-          // then takes its full size as the heading leaves. On a narrow one it is already small enough.
-          .to(P, { y: () => (mobile ? 0 : -0.95), s: () => (mobile ? 1 : 0.74), rx: 0, ry: Math.PI * 2, rz: 0, duration: 1, ease: "power1.inOut" }, 0.2)
+          // then takes its full size as the heading leaves. On a narrow one it waits just below the heading.
+          .to(P, { y: () => (mobile ? introY() : -0.95), s: () => (mobile ? 1 : 0.74), rx: 0, ry: () => (stacked.matches ? 0 : Math.PI * 2), rz: 0, duration: 1, ease: "power1.inOut" }, 0.2)
           .to(P, { y: 0, s: 1, duration: 0.6, ease: "power1.inOut" }, START);
         chs.forEach((ch, i) => {
           const at = START + i * STEP, dir = i % 2 ? -1 : 1;
@@ -138,7 +154,12 @@ export default function Story() {
         tl.to(P, { x: 0, lean: 0, duration: 0.4, ease: "power2.inOut" }, end)
           .to(P, { s: 6, duration: 0.5, ease: "power2.in" }, end + 0.3)
           .to(".story-flash", { autoAlpha: 1, duration: 0.3 }, end + 0.55);
-      }, el);
+        }, el);
+      };
+      build();
+      // Turning the device, or resizing across the small-screen line, starts the timeline afresh.
+      const rebuild = () => { ctx.revert(); resize(); build(); };
+      narrow.addEventListener("change", rebuild); stacked.addEventListener("change", rebuild);
 
       // A slight lean towards the pointer, drawn only when it moves.
       let raf = 0;
@@ -148,7 +169,7 @@ export default function Story() {
         if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
       };
       window.addEventListener("pointermove", onMove, { passive: true });
-      stop = () => { ctx.revert(); window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); dispose(); };
+      stop = () => { ctx.revert(); narrow.removeEventListener("change", rebuild); stacked.removeEventListener("change", rebuild); window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); dispose(); };
     });
     return () => { gone = true; stop(); };
   }, []);

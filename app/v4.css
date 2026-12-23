@@ -254,6 +254,14 @@
   .jf-done h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0 0 8px; }
   .jf-done p { color: rgba(255,255,255,.78); margin: 0; }
   .jf-fine { position: relative; z-index: 2; color: rgba(255,255,255,.5); font-size: 13px; margin: 18px auto 0; max-width: 46ch; }
+  /* Step 2 of the beta form: the emailed code, and the two small links under the button. */
+  .jf-note { color: rgba(255,255,255,.78); margin: 0 0 14px; text-align: center; }
+  .jf-note b { color: #fff; overflow-wrap: anywhere; }
+  .join-form input.jf-code { text-align: center; letter-spacing: .4em; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .join-form input.jf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .jf-links { display: flex; gap: 6px 22px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .jf-links button { background: none; border: 0; padding: 6px 2px; min-height: 44px; color: rgba(255,255,255,.78); font: inherit; font-size: 14.5px; text-decoration: underline; cursor: pointer; }
+  .jf-links button:disabled { opacity: .55; cursor: default; text-decoration: none; }
 
   /* progress bar */
   .xprogress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 70; background: linear-gradient(90deg, var(--teal), var(--pink)); }

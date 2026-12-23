@@ -85,7 +85,7 @@
   .store-badge b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 
   /* ── PHONE STAGE: a pinned 3D phone that turns through the four steps as you scroll ──
-     It starts on top of the hero, see-through and click-through, so the phone can rise over the
+     It starts on top of the hero, see-through and click-through, so the phone peeks up under the
      hero's buttons. Below the hero's height the section is dark, and scrolls in behind the phone. */
   .story { position: relative; z-index: 2; height: 475vh; margin-top: -100vh; margin-top: -100dvh; color: #fff; pointer-events: none;
     background: linear-gradient(to bottom, transparent 100vh, var(--night) 100vh); background: linear-gradient(to bottom, transparent 100dvh, var(--night) 100dvh); }

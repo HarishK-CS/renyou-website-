@@ -3,12 +3,10 @@
 // the same idea as V2's opening. The stage starts on top of the hero, see-through, with a 3D phone
 // peeking up from the bottom of the screen. With the first scroll the hero leaves and the phone rises, turns,
 // and shows a new screen for each of the four steps, while the words for that step fade in beside
-// it. At the end the camera pushes into the screen and the page opens up. The screens are V2's or
-// V4's own, whichever the debug bubble has picked.
+// it. At the end the camera pushes into the screen and the page opens up.
 // With "reduce motion" on, or without WebGL, the steps are a plain list.
 import { useEffect, useRef } from "react";
-import { drawScreen } from "@/components/v2/Stage";
-import { drawV4Screen, onPhoneScreens, type PhoneScreens, readPhoneScreens, steps } from "./screens";
+import { drawScreen, steps } from "./screens";
 
 export default function Story() {
   const root = useRef<HTMLElement>(null);
@@ -20,14 +18,12 @@ export default function Story() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) el.classList.add("flat");
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-quicksand").trim() || "system-ui";
-    const sans = getComputedStyle(el).getPropertyValue("--font-jakarta").trim() || "system-ui";
-    const display = "PublicaPlay, " + sans;
     let stop = () => {}, gone = false;
 
     Promise.all([
       import("three"), import("three/examples/jsm/environments/RoomEnvironment.js"),
       import("gsap"), import("gsap/ScrollTrigger"),
-      Promise.all([`700 40px ${font}`, `400 40px ${display}`, `500 20px ${sans}`, `700 20px ${sans}`].map((f) => document.fonts.load(f))).catch(() => {}),
+      document.fonts.load(`700 40px ${font}`).catch(() => {}),
     ]).then(([THREE, env, g, st]) => {
       if (gone) return;
       const gsap = g.gsap, ScrollTrigger = st.ScrollTrigger;
@@ -60,12 +56,11 @@ export default function Story() {
       const scrGeo = new THREE.ShapeGeometry(rr(SW, SH, 0.34), 24);
       const pos = scrGeo.attributes.position, uv = scrGeo.attributes.uv;
       for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / SW + 0.5, pos.getY(i) / SH + 0.5);
-      const draw = (kind: PhoneScreens) => [0, 1, 2, 3, 4].map((i) => {
-        const t = new THREE.CanvasTexture(kind === "v4" ? drawV4Screen(i, display, sans) : drawScreen(i, font));
+      const maps = [0, 1, 2, 3, 4].map((i) => {
+        const t = new THREE.CanvasTexture(drawScreen(i, font));
         t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
         return t;
       });
-      let maps = draw(readPhoneScreens());
       const scrMat = new THREE.MeshBasicMaterial({ map: maps[0], toneMapped: false });
       const screen = new THREE.Mesh(scrGeo, scrMat);
       screen.position.z = 0.122;
@@ -104,9 +99,7 @@ export default function Story() {
         render();
       };
       const ro = new ResizeObserver(resize); ro.observe(cv);
-      // Picking the other set of screens in the debug bubble swaps them on the spot.
-      const offScreens = onPhoneScreens((kind) => { const old = maps; maps = draw(kind); shown = -1; render(); old.forEach((m) => m.dispose()); });
-      const dispose = () => { ro.disconnect(); offScreens(); maps.forEach((m) => m.dispose()); bodyGeo.dispose(); scrGeo.dispose(); pm.dispose(); renderer.dispose(); };
+      const dispose = () => { ro.disconnect(); maps.forEach((m) => m.dispose()); bodyGeo.dispose(); scrGeo.dispose(); pm.dispose(); renderer.dispose(); };
 
       if (reduce) {
         Object.assign(P, { y: 0, s: 0.9, rx: 0, ry: -0.35, rz: 0, shot: 1, peek: 0 });

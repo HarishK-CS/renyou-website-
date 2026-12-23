@@ -2,7 +2,6 @@
 // Page-level motion for V4, as on renyou.in: the progress line, the hero photo that shrinks into a
 // card, and sections that rise in. Scrolling itself is left alone: the page never moves on its own.
 import { useEffect } from "react";
-import { applyLogoSize, readLogoSize } from "./logoPrefs";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -10,7 +9,6 @@ export default function V4Fx() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".v4");
     if (!root) return;
-    applyLogoSize(readLogoSize());
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasIO = "IntersectionObserver" in window;
     const nav = root.querySelector<HTMLElement>("#xnav");

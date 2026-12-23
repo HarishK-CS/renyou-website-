@@ -12,5 +12,14 @@ const config: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async headers() { return [{ source: "/:path*", headers }]; },
+  // The old draft addresses now lead to the one site.
+  async redirects() {
+    return [
+      { source: "/v4", destination: "/", permanent: false },
+      { source: "/v4/:path*", destination: "/:path*", permanent: false },
+      { source: "/v2", destination: "/", permanent: false },
+      { source: "/v3", destination: "/", permanent: false },
+    ];
+  },
 };
 export default config;

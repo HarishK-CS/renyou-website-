@@ -1,12 +1,12 @@
 import Link from "next/link";
+import Shell from "@/components/v4/Shell";
 
 export default function NotFound() {
   return (
-    <div className="center">
-      <p className="big404 q grad-text" aria-hidden="true">404</p>
-      <h1 className="q" style={{ fontSize: 32 }}>This page went quiet.</h1>
-      <p className="lead">We couldn't find what you were looking for.</p>
-      <Link className="btn" href="/">Back to Home</Link>
-    </div>
+    <Shell eyebrow="404" title="This page went" accent="quiet." lead="We couldn't find what you were looking for.">
+      <div className="xpg-body">
+        <div className="wrap xpg-narrow xprose"><p><Link href="/">Back to Home</Link></p></div>
+      </div>
+    </Shell>
   );
 }

@@ -1,19 +1,12 @@
-// Everything the pages show lives here, in the same shape the Admin Console will publish later:
-// one config record and a list of sections per page. Until the site API exists, this file is
-// "the last published content" that ships with the build.
-
-export type Launch = "early" | "live";
+// Everything the pages show lives here: one config record, and the text the pages share.
 
 export const config = {
-  launch: "early" as Launch,
+  launch: "early" as "early" | "live",
   siteUrl: "https://renyou.in",
   supportEmail: "support@renyou.in",
   company: "Altafera Technologies Private Limited",
   address: "46/4, 2nd Floor, Novel Tech Park, GB Palya, Bommanahalli, Bengaluru - 560068, Karnataka, India",
   storeLinks: { appStore: "", googlePlay: "" },
-  launchCity: "Bengaluru",
-  // Renyou Hour for the launch city, in India time (24-hour clock).
-  hour: { startHour: 21, endHour: 23, label: "9 to 11 pm" },
   plans: {
     free: { blindMinutes: 5, matchMinutes: 30 },
     plus: {
@@ -30,23 +23,6 @@ export const config = {
 };
 
 export const tagline = "Every great story begins with a hello.";
-
-export const whatIs =
-  "Renyou is a voice-first dating app for adults in India. A real person checks every profile before the first call. You're matched without names or photos and talk on a short voice call. Afterwards you each choose “Felt a spark” or “Not my vibe”. If you both felt a spark, you match, see each other's profiles and can keep chatting and calling. Renyou opens in Bengaluru first.";
-
-export const steps = [
-  { key: "search", title: "Set who you want to meet", text: "Tell us who you'd like to talk to. Then get verified, and you're ready for your first call." },
-  { key: "call", title: "Say hello on a voice-first call", text: "A voice-first call is a short call where neither of you sees a name or a photo. Just two voices and a conversation." },
-  { key: "flash", title: "Both decide after the call", text: "When the call ends, you each pick “Felt a spark” or “Not my vibe”. Take a moment. There's no rush." },
-  { key: "match", title: "Match and keep talking", text: "If you both felt a spark, it's a match. You see each other's profiles and can chat and call." },
-] as const;
-
-export const whyVoice = [
-  { icon: "wave", title: "Hear the person, not the profile", text: "A voice carries warmth, humour and kindness in a way a photo never can." },
-  { icon: "heart", title: "Less pressure, more you", text: "No photos to judge and no bio to polish. Just say hello and see where it goes." },
-  { icon: "chat", title: "Know sooner", text: "A few minutes of talking tells you more than days of texting back and forth." },
-  { icon: "lock", title: "Reveal on your terms", text: "No names or photos until you both choose. You share more only when it feels right." },
-] as const;
 
 export const safety = [
   { icon: "check", title: "Every profile checked by a person", text: "Before your first call, you take a selfie with a pose and a real person checks it." },
@@ -119,15 +95,3 @@ export const policies = [
   { slug: "data-retention-schedule", title: "Data Retention Schedule" },
   { slug: "law-enforcement-request-policy", title: "Law Enforcement Request Policy" },
 ];
-
-export function cta() {
-  const live = config.launch === "live";
-  return {
-    live,
-    label: live ? "Get the app" : "Join the list",
-    href: live ? "/#join" : "/#join",
-    finalLine: live
-      ? "Renyou is open in Bengaluru. Get the app and say hello at the next Renyou Hour."
-      : "Renyou opens in Bengaluru first. Join the list and we'll tell you the moment it does.",
-  };
-}

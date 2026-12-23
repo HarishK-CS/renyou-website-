@@ -25,7 +25,7 @@ export default function PlanGrid() {
             <li>{free.blindMinutes} minutes of voice-first calls every day</li>
             <li>{free.matchMinutes} minutes with each match</li>
           </ul>
-          <Link href="/v4#join" className="xbtn btn-glass">Get early access</Link>
+          <Link href="/#join" className="xbtn btn-glass">Get early access</Link>
         </article>
         {[...plus.offers].reverse().map((o) => (
           <article key={o.months} className={`xplan rin ${o.best ? "best" : ""}`}>
@@ -36,7 +36,7 @@ export default function PlanGrid() {
             <p className="fine">Introductory price. It may change later.</p>
             {!o.best && <p className="fine same">Same features as the {plus.offers[0].months} month plan.</p>}
             <ul>{plusPerks.map((t) => <li key={t}>{t}</li>)}</ul>
-            <Link href="/v4#join" className={`xbtn ${o.best ? "btn-primary" : "btn-glass"}`}>Get early access</Link>
+            <Link href="/#join" className={`xbtn ${o.best ? "btn-primary" : "btn-glass"}`}>Get early access</Link>
           </article>
         ))}
       </div>

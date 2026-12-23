@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageHead from "@/components/PageHead";
+import Shell, { subMeta } from "@/components/v4/Shell";
 import { policies } from "@/content/site";
 
 type Doc = { title?: string; version?: string; effective_date?: string; effectiveDate?: string; body?: string };
@@ -23,7 +23,7 @@ async function load(slug: string): Promise<Doc | null> {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = policies.find((x) => x.slug === slug);
-  return { title: p?.title ?? "Policy", alternates: { canonical: `/legal/${slug}` } };
+  return subMeta(p?.title ?? "Policy", `Renyou's ${p?.title ?? "policy"}.`, `/legal/${slug}`);
 }
 
 // The body is line based: "# " is a heading, "• " is a bullet, a blank line ends a paragraph.
@@ -37,13 +37,13 @@ function Body({ text }: { text: string }) {
     if (line.startsWith("• ")) { bullets.push(line.slice(2)); continue; }
     flush();
     if (!line) continue;
-    out.push(line.startsWith("# ") ? <h2 className="q" key={out.length}>{line.slice(2)}</h2> : <p key={out.length}>{line}</p>);
+    out.push(line.startsWith("# ") ? <h2 key={out.length}>{line.slice(2)}</h2> : <p key={out.length}>{line}</p>);
   }
   flush();
   return <>{out}</>;
 }
 
-export default async function Policy({ params }: { params: Promise<{ slug: string }> }) {
+export default async function V4Policy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = policies.find((x) => x.slug === slug);
   if (!p) notFound();
@@ -52,17 +52,18 @@ export default async function Policy({ params }: { params: Promise<{ slug: strin
   const ready = body && !body.startsWith("[PLACEHOLDER");
   const date = doc?.effective_date ?? doc?.effectiveDate;
   return (
-    <div className="page wrap">
-      <PageHead eyebrow="Legal" title={doc?.title || p.title} />
-      <div className="prose">
-        {ready ? (
-          <>
-            {(doc?.version || date) && <p className="updated">Version {doc?.version}{date ? `, effective ${date}` : ""}</p>}
-            <Body text={body} />
-          </>
-        ) : <p className="lead">This document will be available soon.</p>}
-        <Link className="link" href="/legal" style={{ alignSelf: "flex-start" }}>All policies</Link>
+    <Shell eyebrow="Legal" title={doc?.title || p.title}>
+      <div className="xpg-body">
+        <div className="wrap xpg-narrow xprose">
+          {ready ? (
+            <>
+              {(doc?.version || date) && <p className="upd">Version {doc?.version}{date ? `, effective ${date}` : ""}</p>}
+              <Body text={body} />
+            </>
+          ) : <p>This document will be available soon.</p>}
+          <p><Link href="/legal">All policies</Link></p>
+        </div>
       </div>
-    </div>
+    </Shell>
   );
 }

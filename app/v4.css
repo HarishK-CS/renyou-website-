@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'PublicaPlay';
-  src: url('/v4/fonts/PublicaPlay.otf') format('opentype');
+  src: url('/fonts/PublicaPlay.otf') format('opentype');
   font-weight: 400 800;
   font-display: swap;
 }
@@ -39,7 +39,6 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
-  .teal { color: var(--teal-d); } .pink { color: var(--pink); }
 
   /* buttons */
   .xbtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-weight: 700; font-size: 16px; padding: 15px 28px; border-radius: var(--r-pill); border: 0; cursor: pointer; transition: transform .5s var(--spring), filter .2s, box-shadow .3s var(--ease-out); }
@@ -55,8 +54,7 @@
   .xnav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); pointer-events: none; }
   .xnav > * { pointer-events: auto; }
   .xwm { font-family: var(--display); font-size: 42px; letter-spacing: -.02em; color: var(--pink); line-height: 1; text-shadow: 0 2px 16px rgba(11,15,20,.4); }
-  /* --logo-scale comes from the size slider in the debug bubble; 1.7 is the size it ships at. */
-  .xwm img { height: calc(.95em * var(--logo-scale, 1.7)); width: auto; filter: drop-shadow(0 2px 10px rgba(11,15,20,.45)); }
+  .xwm img { height: calc(.95em * 1.7); width: auto; filter: drop-shadow(0 2px 10px rgba(11,15,20,.45)); }
   .xnav-cta { font-weight: 700; font-size: 14.5px; padding: 11px 22px; border-radius: var(--r-pill); background: var(--pink); color: #fff; border: 0; box-shadow: 0 12px 26px -12px rgba(255,94,128,.75); transition: transform .4s var(--spring), filter .2s; }
   .xnav-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
@@ -253,12 +251,6 @@
   .join-form input:focus { outline: none; border-color: var(--teal); background: rgba(255,255,255,.12); }
   .jf-submit { width: fit-content; min-width: 230px; margin: 6px auto 0; padding-left: 40px; padding-right: 40px; }
   .hidden { display: none; }
-  .jf-sent { color: rgba(255,255,255,.8); margin: 0 0 14px; text-align: center; }
-  .jf-otp { text-align: center; letter-spacing: .5em; font-size: 24px; font-family: var(--display); margin-bottom: 14px; }
-  .jf-row { display: flex; gap: 10px; align-items: center; }
-  .jf-row .xbtn { flex: 1; }
-  .jf-resend, .jf-back { background: none; border: 0; color: rgba(255,255,255,.7); font-weight: 700; cursor: pointer; font-family: var(--sans); font-size: 14px; padding: 10px; white-space: nowrap; }
-  .jf-resend:hover, .jf-back:hover { color: #fff; }
   .join-form input[aria-invalid="true"] { border-color: #ff8ba4; background: rgba(255,94,128,.1); }
   .jf-err { color: #ffb3c2; text-align: center; margin: 12px 0 0; min-height: 1em; font-weight: 600; font-size: 14.5px; }
   .jf-done { text-align: center; }
@@ -280,15 +272,6 @@
   .xnav.solid .xnav-link { color: var(--ink-2); }
   .xnav-link:hover { color: var(--teal); }
   .xnav-right { display: flex; align-items: center; gap: 22px; }
-
-  /* ── STATS STRIP ──────────────────────────────────── */
-  .stats { padding: clamp(52px,7vw,90px) 0; border-bottom: 1px solid var(--line); }
-  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(18px,3vw,40px); }
-  .stat { text-align: center; }
-  .stat b { font-family: var(--display); font-weight: 400; font-size: clamp(46px,6.4vw,86px); line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; display: inline-flex; align-items: baseline; }
-  .stat .u { color: var(--teal-d); font-size: .34em; margin-left: .08em; letter-spacing: -.01em; }
-  .stat:nth-child(odd) .u { color: var(--pink); }
-  .stat p { margin: 12px 0 0; color: var(--ink-2); font-size: 15px; font-weight: 600; }
 
   /* ── #MOV MOVEMENT ────────────────────────────────── */
   .mov { position: relative; overflow: hidden; text-align: center; padding: clamp(90px,13vw,170px) var(--pad);
@@ -348,7 +331,6 @@
     .pill-photo { order: -1; aspect-ratio: 16/10; max-width: 560px; margin: 0 auto; }
     .block-grid { grid-template-columns: 1fr; }
     .block { min-height: 300px; }
-    .stats-grid { grid-template-columns: repeat(2,1fr); gap: 34px 20px; }
     .mov-steps { grid-template-columns: 1fr; }
     .join-inner { grid-template-columns: 1fr; gap: 34px; }
     .xjoin-copy { text-align: center; }
@@ -367,9 +349,6 @@
     .xh-sub { font-size: 16px; }
     .xh-eyebrow { font-size: 11px; padding: 7px 12px; letter-spacing: .02em; }
     .xh-cta .xbtn { font-size: 15px; padding: 13px 22px; }
-    .stats { padding: 46px 0; }
-    .stat b { font-size: clamp(38px, 13vw, 54px); }
-    .stat p { font-size: 12.5px; margin-top: 8px; }
     .pillsec { padding: 62px 0; }
     .pill-head { font-size: clamp(30px, 9.5vw, 46px); }
     .pill-sub { font-size: 16px; }

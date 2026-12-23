@@ -11,7 +11,7 @@ import { PHONE_SCREENS, type PhoneScreens, readPhoneScreens, writePhoneScreens }
 export default function NavDebug() {
   const [open, setOpen] = useState(false);
   const [p, setP] = useState<NavPrefs>(NAV_DEFAULT);
-  const [phone, setPhone] = useState<PhoneScreens>("v4");
+  const [phone, setPhone] = useState<PhoneScreens>("v2");
   const [logo, setLogo] = useState(LOGO_SIZE.normal);
   const path = usePathname();
   const ver = path.startsWith("/v2") ? "v2" : path.startsWith("/v3") ? "v3" : path.startsWith("/v4") ? "v4" : "v1";

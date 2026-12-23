@@ -1,6 +1,6 @@
 // The size of the logo in V4's header, as a percentage of its normal size. Set with the slider in
 // the debug bubble and saved on this device. The header reads it as the --logo-scale CSS variable.
-export const LOGO_SIZE = { min: 60, max: 220, step: 5, normal: 100 };
+export const LOGO_SIZE = { min: 60, max: 220, step: 5, normal: 170 };
 const KEY = "v4LogoSize";
 
 export function readLogoSize() {

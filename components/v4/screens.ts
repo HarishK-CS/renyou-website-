@@ -38,7 +38,7 @@ export type PhoneScreens = (typeof PHONE_SCREENS)[number]["id"];
 const KEY = "v4PhoneScreens", EVENT = "v4phonescreens";
 
 export function readPhoneScreens(): PhoneScreens {
-  try { return localStorage.getItem(KEY) === "v2" ? "v2" : "v4"; } catch { return "v4"; }
+  try { return localStorage.getItem(KEY) === "v4" ? "v4" : "v2"; } catch { return "v2"; }
 }
 export function writePhoneScreens(v: PhoneScreens) {
   try { localStorage.setItem(KEY, v); } catch {}

@@ -1,7 +1,7 @@
 "use client";
 // "Everything a dating app got wrong. Fixed." One tall section with a pinned, full-screen stage,
 // the same idea as V2's opening. The stage starts on top of the hero, see-through, with a 3D phone
-// peeking up from the bottom of the screen. As you scroll, the hero leaves, the phone rises, turns,
+// waiting out of sight below the screen. With the first scroll the hero leaves and the phone rises, turns,
 // and shows a new screen for each of the four steps, while the words for that step fade in beside
 // it. At the end the camera pushes into the screen and the page opens up. The screens are V2's or
 // V4's own, whichever the debug bubble has picked.
@@ -76,15 +76,14 @@ export default function Story() {
       const rim2 = new THREE.PointLight(0x2dd4bf, 40, 30); rim2.position.set(4, -3, -2); scene.add(rim2);
 
       // Everything the scroll controls lives in this one object.
-      // peek is 1 while the phone waits under the hero, and 0 once it has risen clear of it.
-      const P = { x: 0, y: -3.25, s: 1.18, rx: -0.95, ry: -0.5, rz: 0.12, shot: 0, lean: 0, peek: 1 };
-      const inner = document.querySelector<HTMLElement>(".v4 .xh-inner");
-      let mobile = false, shown = -1, mx = 0, my = 0, drop = 0;
+      // y starts far enough down that none of the phone shows over the hero.
+      const P = { x: 0, y: -6.4, s: 1.18, rx: -0.95, ry: -0.5, rz: 0.12, shot: 0, lean: 0 };
+      let mobile = false, shown = -1, mx = 0, my = 0;
       const render = () => {
         const k = mobile ? 0.6 : 1;
         // P.x is -1..1: how far to one side. On a narrow screen the phone stays centred, above the words.
         const side = mobile ? 0 : Math.min(2.3, (camera.aspect * 5.9) / 4);
-        phone.position.set(P.x * side, P.y + P.peek * drop + (mobile ? 0.95 * Math.min(1, P.shot) : 0), 0);
+        phone.position.set(P.x * side, P.y + (mobile ? 0.95 * Math.min(1, P.shot) : 0), 0);
         phone.scale.setScalar(P.s * k);
         phone.rotation.set(P.rx + my * 0.06, P.ry + P.lean + mx * 0.1, P.rz);
         const idx = Math.max(0, Math.min(4, Math.round(P.shot)));
@@ -95,10 +94,6 @@ export default function Story() {
         const r = cv.getBoundingClientRect();
         if (!r.width || !r.height) return;
         mobile = r.width < 820;
-        // How far to lower the waiting phone so its top edge sits just under the hero's buttons,
-        // while always leaving a little of it showing. The screen is 5.9 units tall to the camera.
-        const edge = inner ? Math.min(inner.offsetTop + inner.offsetHeight + 28, r.height - 72) : 0;
-        drop = Math.min(0, (r.height / 2 - edge) * (5.9 / r.height) - (-3.25 + 2.4 * (mobile ? 0.6 : 1)));
         renderer.setSize(r.width, r.height, false);
         camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
         render();
@@ -109,7 +104,7 @@ export default function Story() {
       const dispose = () => { ro.disconnect(); offScreens(); maps.forEach((m) => m.dispose()); bodyGeo.dispose(); scrGeo.dispose(); pm.dispose(); renderer.dispose(); };
 
       if (reduce) {
-        Object.assign(P, { y: 0, s: 0.9, rx: 0, ry: -0.35, rz: 0, shot: 1, peek: 0 });
+        Object.assign(P, { y: 0, s: 0.9, rx: 0, ry: -0.35, rz: 0, shot: 1 });
         resize();
         stop = dispose;
         return;
@@ -122,15 +117,17 @@ export default function Story() {
           defaults: { ease: "none" }, onUpdate: render,
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
         });
-        // First the hero scrolls away and the backdrop arrives, then the heading shows while the phone
-        // rises and turns to face you. The steps start at START, one every STEP. The whole timeline is
-        // spread over the section's height (v4.css), so shorter numbers here mean fewer scrolls.
-        const START = 2.3, STEP = 1;
-        tl.to(P, { peek: 0, duration: 1.3, ease: "power1.inOut" }, 0)
-          .to(".story-bg", { autoAlpha: 1, duration: 0.5 }, 0.7)
-          .fromTo(".story-intro", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.3)
-          .to(".story-intro", { autoAlpha: 0, y: -90, duration: 0.3, ease: "power2.in" }, 1.85)
-          .to(P, { y: 0, s: 1, rx: 0, ry: Math.PI * 2, rz: 0, duration: 1, ease: "power1.inOut" }, 1.3);
+        // In the first scroll the backdrop arrives over the hero, the heading shows, and the phone rises
+        // and turns to face you. The steps start at START, one every STEP. The whole timeline is spread
+        // over the section's height (v4.css), so shorter numbers here mean fewer scrolls.
+        const START = 1.2, STEP = 1;
+        tl.to(".story-bg", { autoAlpha: 1, duration: 0.4 }, 0.3)
+          .fromTo(".story-intro", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.5)
+          .to(".story-intro", { autoAlpha: 0, y: -90, duration: 0.25, ease: "power2.in" }, START)
+          // On a wide screen the phone first stops smaller and lower, clear of the heading above it,
+          // then takes its full size as the heading leaves. On a narrow one it is already small enough.
+          .to(P, { y: () => (mobile ? 0 : -0.95), s: () => (mobile ? 1 : 0.74), rx: 0, ry: Math.PI * 2, rz: 0, duration: 1, ease: "power1.inOut" }, 0.2)
+          .to(P, { y: 0, s: 1, duration: 0.6, ease: "power1.inOut" }, START);
         chs.forEach((ch, i) => {
           const at = START + i * STEP, dir = i % 2 ? -1 : 1;
           tl.to(P, { x: dir, ry: `+=${Math.PI * 2}`, lean: -dir * 0.42, duration: 0.6, ease: "power1.inOut" }, at)

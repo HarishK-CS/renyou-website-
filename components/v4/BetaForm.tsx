@@ -2,10 +2,14 @@
 // The beta waitlist form. Step 1: name and email. Step 2: the 6-digit code we email to that address.
 // Only an email that has been proven with its code is marked verified, and that is decided by the
 // server, never by this page. Each field is checked when you leave it and again when you send.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // The Renyou server (Firebase). Set NEXT_PUBLIC_RENYOU_API to point somewhere else.
 const API = (process.env.NEXT_PUBLIC_RENYOU_API || "https://asia-south1-renyou-app.cloudfunctions.net/renyouApi").replace(/\/$/, "");
+// The "not a robot" check (Cloudflare Turnstile). With no site key set, the form has no check and
+// sends no proof; the server only asks for one when its own switch is on.
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+const TURNSTILE_JS = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const SORRY = "Something went wrong on our side. Please try again in a moment.";
 
 const checkName = (v: string) => (v.trim().length < 2 ? "Please enter your name." : "");
@@ -44,6 +48,30 @@ export default function BetaForm() {
   const [wait, setWait] = useState(0); // seconds until another code can be asked for
   // After each step, bring the card into view.
   useEffect(() => { if (step !== "form") document.querySelector(".join-card")?.scrollIntoView({ block: "center" }); }, [step]);
+  // The check runs by itself and shows nothing unless Cloudflare wants the person to tick a box.
+  // Each proof works once, so a new one is asked for after every send.
+  const [proof, setProof] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
+  useEffect(() => {
+    if (!SITE_KEY) return;
+    let gone = false;
+    const draw = () => {
+      const ts = (window as any).turnstile;
+      if (gone || !ts || !box.current || widget.current !== null) return;
+      widget.current = ts.render(box.current, { sitekey: SITE_KEY, theme: "dark", appearance: "interaction-only", callback: (t: string) => setProof(t),
+        "expired-callback": () => setProof(""), "error-callback": () => setProof("") });
+    };
+    if ((window as any).turnstile) draw();
+    else {
+      let tag = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_JS}"]`);
+      if (!tag) { tag = document.createElement("script"); tag.src = TURNSTILE_JS; tag.async = true; tag.defer = true; document.head.appendChild(tag); }
+      tag.addEventListener("load", draw);
+    }
+    return () => { gone = true; if (widget.current !== null) (window as any).turnstile?.remove(widget.current); widget.current = null; };
+  }, []);
+  const newProof = () => { setProof(""); if (widget.current !== null) (window as any).turnstile?.reset(widget.current); };
+
   useEffect(() => {
     if (wait <= 0) return;
     const t = setTimeout(() => setWait((s) => s - 1), 1000);
@@ -54,9 +82,11 @@ export default function BetaForm() {
 
   /** Asks the server to save the person and email them a code. */
   async function join() {
+    if (SITE_KEY && !proof) { setFailed("Still checking you're not a robot. Please try again in a few seconds."); return; }
     setBusy(true); setFailed("");
-    const r = await send("/api/beta/join", { name: name.trim(), email: mail, source: "mov-landing", website: trap });
+    const r = await send("/api/beta/join", { name: name.trim(), email: mail, source: "mov-landing", website: trap, captcha: proof });
     setBusy(false);
+    newProof();
     if (!r.ok) { setFailed(r.message); return; }
     if (r.data.status === "verified") { setStep("done"); return; } // already on the list
     setCode(""); setWait(Number(r.data.resendInSeconds) || 60); setStep("code");
@@ -109,6 +139,7 @@ export default function BetaForm() {
           <p>We onboard beta users in small batches. As soon as a spot opens in your city, we will reach out. Batches are filling fast, so keep an eye on your inbox.</p>
         </div>
       </div>
+      {SITE_KEY ? <div className={`jf-robot ${step === "done" ? "hidden" : ""}`} ref={box} /> : null}
       <p className="jf-err" role="alert">{errs.name || errs.email || failed}</p>
     </form>
   );

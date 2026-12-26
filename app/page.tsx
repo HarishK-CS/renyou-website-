@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon } from "@/components/Bits";
+import { Icon, Social } from "@/components/Bits";
 import Faq from "@/components/Faq";
 import BetaForm from "@/components/v4/BetaForm";
+import LaunchDates from "@/components/v4/LaunchDates";
 import PlanGrid from "@/components/v4/PlanGrid";
 import Story from "@/components/v4/Story";
 import V4Fx from "@/components/v4/V4Fx";
 import { jakarta } from "@/components/v4/font";
+import { siteContent } from "@/content/live";
 import { faqs, safety } from "@/content/site";
 import "./v4.css";
 
@@ -38,12 +40,14 @@ const tagsB = ["#JustTalk", "#VoiceOverPhotos", "#MadeToConnect", "#KindnessCoun
 const solid = new Set(["#MOV", "#TalkFirst", "#RealConnections", "#JustTalk", "#KindnessCounts"]);
 
 const movSteps = [
-  { title: "Talk on Renyou", text: "Tap once and meet someone real on a live voice call, in seconds." },
+  { title: "Talk on Renyou™", text: "Tap once and meet someone real on a live voice call, in seconds." },
   { title: "Share your hello", text: "Loved a conversation? Post the moment, and how it made you feel." },
   { title: "Tag it #MOV", text: "Add #MOV so others can find the movement and start meeting on voice too." },
 ];
 
-export default function V4() {
+export default async function V4() {
+  // The top picture can be changed in the admin console; ours is used when none is set there.
+  const hero = (await siteContent()).heroImage;
   const chips = (tags: string[]) => tags.concat(tags).map((t, i) => <span key={i} className={`hchip ${solid.has(t) ? "solid" : ""}`}>{t}</span>);
   return (
     <div className={`v4 ${jakarta.variable}`}>
@@ -51,13 +55,16 @@ export default function V4() {
       <div className="xprogress" id="xprogress" />
 
       <header className="xnav" id="xnav">
-        <a className="xwm" href="#top"><img src={LOGO} alt="renyou" width={766} height={205} /></a>
-        <a href="#join" className="xnav-cta">Beta access</a>
+        <a className="xwm" href="#top"><img src={LOGO} alt="renyou" width={766} height={205} /><sup className="xtm" aria-hidden="true">™</sup></a>
+        <div className="xnav-right">
+          <Social />
+          <Link href="/updates" className="xnav-cta">Updates</Link>
+        </div>
       </header>
 
       <section className="xhero" id="top">
         <div className="xh-media" id="xhMedia">
-          <img src={HERO_PHOTO} alt="A woman talking warmly on a phone in soft evening light" />
+          <img src={hero || HERO_PHOTO} alt={hero ? "" : "A woman talking warmly on a phone in soft evening light"} />
           <span className="xh-scrim" />
         </div>
         <div className="xh-inner">
@@ -131,7 +138,7 @@ export default function V4() {
       <section className="xplans" id="plans">
         <div className="wrap">
           <h2 className="rin">Start free. <span className="t2">Talk longer with Plus.</span></h2>
-          <p className="sub rin">Renyou is free to use. Upgrade to Renyou Plus and keep the conversations going.</p>
+          <p className="sub rin">Renyou™ is free to use. Upgrade to Renyou™ Plus and keep the conversations going.</p>
           <PlanGrid />
         </div>
       </section>
@@ -166,11 +173,12 @@ export default function V4() {
         <div className="join-inner">
           <div className="xjoin-copy">
             <h2>Meet on <span className="t2">voice.</span></h2>
-            <p className="lead">Join the paid beta and be first in line when Renyou launches on iPhone and Android, starting in Bengaluru. Real access, real say, real pay.</p>
+            <p className="lead">Join the paid beta and be first in line when Renyou™ launches on iPhone and Android, starting in Bengaluru. Real access, real say, real pay.</p>
+            <LaunchDates />
           </div>
           <div className="join-card">
             <BetaForm />
-            <p className="jf-fine">We will only use your details to reach out about the Renyou beta. No spam, ever.</p>
+            <p className="jf-fine">We will only use your details to reach out about the Renyou™ beta. No spam, ever.</p>
           </div>
         </div>
       </section>

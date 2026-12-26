@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Quicksand } from "next/font/google";
 import { Footer } from "@/components/Bits";
+import { siteContent } from "@/content/live";
 import { config, tagline } from "@/content/site";
 import "./globals.css";
 
@@ -18,20 +19,22 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#C93A5E" }, { media: "(prefers-color-scheme: dark)", color: "#0E0E12" }] };
 
-const org = {
+const org = (sameAs: string[]) => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: "Renyou", legalName: config.company, url: config.siteUrl, email: config.supportEmail, logo: `${config.siteUrl}/brand/renyou-app-icon-1024.png` },
+    { "@type": "Organization", name: "Renyou", legalName: config.company, url: config.siteUrl, email: config.supportEmail, logo: `${config.siteUrl}/brand/renyou-app-icon-1024.png`,
+      sameAs },
     { "@type": "WebSite", name: "Renyou", url: config.siteUrl, inLanguage: "en-IN" },
   ],
-};
+});
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const sameAs = Object.values((await siteContent()).social).filter(Boolean);
   return (
     <html lang="en-IN" className={`${inter.variable} ${quicksand.variable}`}>
       <head>
         <noscript><style>{`.rin{opacity:1!important;transform:none!important}`}</style></noscript>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org(sameAs)).replace(/</g, "\\u003c") }} />
       </head>
       <body>
         <a className="skip" href="#content">Skip to content</a>

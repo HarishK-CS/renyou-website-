@@ -18,6 +18,7 @@ const config: NextConfig = {
       { source: "/v4", destination: "/", permanent: false },
       { source: "/v4/:path*", destination: "/:path*", permanent: false },
       { source: "/v2", destination: "/", permanent: false },
+      { source: "/media", destination: "/updates", permanent: false },
       { source: "/v3", destination: "/", permanent: false },
     ];
   },

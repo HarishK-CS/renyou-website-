@@ -54,6 +54,9 @@
   .xnav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); pointer-events: none; }
   .xnav > * { pointer-events: auto; }
   .xwm { font-family: var(--display); font-size: 42px; letter-spacing: -.02em; color: var(--pink); line-height: 1; text-shadow: 0 2px 16px rgba(11,15,20,.4); }
+  .xwm { display: inline-flex; align-items: flex-start; }
+  .xwm .xtm { font-family: var(--sans); font-size: .3em; font-weight: 700; line-height: 1; margin: .35em 0 0 2px; color: rgba(255,255,255,.85); }
+  &.xsub .xnav.solid .xtm { color: var(--ink-2); }
   .xwm img { height: calc(.95em * 1.7); width: auto; filter: drop-shadow(0 2px 10px rgba(11,15,20,.45)); }
   .xnav-cta { font-weight: 700; font-size: 14.5px; padding: 11px 22px; border-radius: var(--r-pill); background: var(--pink); color: #fff; border: 0; box-shadow: 0 12px 26px -12px rgba(255,94,128,.75); transition: transform .4s var(--spring), filter .2s; }
   .xnav-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
@@ -165,17 +168,30 @@
   .xplans .sub { text-align: center; color: rgba(255,255,255,.74); font-size: 18px; margin: 14px auto 0; max-width: 46ch; }
   /* Three cards of equal height, styled after the app's plans screen. Each card has the same rows
      (name, line, price, note, list, button), so they line up across the cards. */
-  .xplan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px,1.8vw,24px); max-width: 1120px; margin: clamp(40px,5.5vh,60px) auto 0; align-items: stretch; }
+  .xplan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px,1.4vw,22px); max-width: 1200px; margin: clamp(40px,5.5vh,60px) auto 0; align-items: stretch; }
   .xplan { position: relative; display: flex; flex-direction: column; border-radius: var(--r-lg); padding: clamp(24px,2.2vw,32px); background: linear-gradient(160deg, #2b2b31, #1b1b21); border: 1px solid rgba(214,182,128,.38); }
   .xplan.best { background: linear-gradient(160deg, #3d2a33, #1f1b23); border-color: rgba(247,163,181,.75); box-shadow: 0 40px 90px -50px rgba(232,96,126,.8); }
   .xplan .badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 700; font-size: 13.5px; padding: 6px 16px; border-radius: var(--r-pill); background: #c93a5e; border: 1px solid rgba(247,163,181,.6); color: #fff; }
+  .xplan .badge.soon { background: #2b2b31; border-color: rgba(214,182,128,.6); color: #f0d9a8; }
   .xplan h3 { display: flex; align-items: center; gap: 10px; min-height: 32px; font-family: var(--display); font-weight: 400; font-size: clamp(20px,1.75vw,25px); line-height: 1.15; letter-spacing: -.02em; margin: 0; }
   .xplan .spark { flex: 0 0 auto; width: 28px; height: 28px; fill: #f0718d; }
   .xplan .line { min-height: 3.1em; font-style: italic; font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.66); margin: 10px 0 0; }
   .xplan .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 46px; font-family: var(--display); font-size: clamp(34px,3.2vw,44px); line-height: 1; letter-spacing: -.02em; margin: 14px 0 0; }
   .xplan .price small { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: 0; color: #f7a3b5; }
   /* On a phone the second Plus card points to the first instead of repeating its list. */
+  /* Four cards are narrower: the name takes two lines and the "a month" note sits under the price, in every card alike. */
+  .xplan h3 { min-height: 2.3em; align-items: flex-start; }
+  .xplan .price { min-height: 78px; align-content: flex-start; }
+  .xplan .price small { flex-basis: 100%; }
   .xplan .same { display: none; }
+  /* The "Introductory price" label: a small gold tag on its own line, like the cards' gold edge. */
+  .xplan .intro { display: flex; align-items: center; gap: 6px; width: fit-content; margin-bottom: 7px; padding: 4px 11px 4px 8px; border-radius: 8px; background: linear-gradient(135deg, #f8dfa8, #d6a552); color: #2a1c05; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; box-shadow: 0 8px 18px -10px rgba(214,165,82,.9); }
+  .xplan .intro svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
+  /* Balloons that rise over the plans once (components/v4/Balloons.tsx). */
+  .xballoons { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
+  .xballoons i { position: absolute; top: 100%; border-radius: 50% 50% 48% 48% / 46% 46% 54% 54%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 8%, transparent 26%), currentColor; opacity: .92; animation: xballoon linear both; }
+  .xballoons i::before { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-bottom-color: currentColor; }
+  .xballoons i::after { content: ''; position: absolute; left: 50%; top: calc(100% + 4px); width: 1px; height: 70px; background: rgba(255,255,255,.45); }
   .xplan .fine { min-height: 3em; color: rgba(255,255,255,.62); font-size: 14.5px; line-height: 1.5; margin: 12px 0 0; }
   .xplan ul { list-style: none; padding: 22px 0 0; margin: 14px 0 0; border-top: 1px solid rgba(255,255,255,.1); display: grid; gap: 13px; align-content: start; }
   .xplan li { position: relative; padding-left: 32px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.92); }
@@ -186,9 +202,11 @@
   .xplan .btn-glass { border-color: rgba(255,255,255,.34); }
   .xplan ul { margin-bottom: 28px; }
   .xplans .note { text-align: center; color: rgba(255,255,255,.6); font-size: 14px; margin: 28px 0 0; }
+  @media (min-width: 901px) and (max-width: 1180px) { .xplan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; gap: 30px 22px; } }
   @media (max-width: 900px) {
     .xplan-grid { grid-template-columns: 1fr; max-width: 520px; gap: 30px; }
     .xplan.best { order: -1; }
+    .xplan:has(.badge) { padding-top: 36px; } /* room under the badge, so it never covers the name */
     .xplan.free { order: 1; }
     .xplan .same { display: block; margin-bottom: 24px; }
     .xplan .same + ul { display: none; }
@@ -239,6 +257,13 @@
   .finalcta h2 .t2 { color: var(--teal); }
   .xjoin-copy .lead { color: rgba(255,255,255,.82); font-size: 18px; margin: 20px 0 0; max-width: 44ch; }
   .join-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-xl); padding: clamp(24px,3vw,38px); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 40px 90px -40px rgba(0,0,0,.6); }
+  /* The launch dates under the beta copy: one pill per line, numbered. */
+  .xlaunch { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .xlaunch li { display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+  .xlaunch-n { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #06231f; font-weight: 800; font-size: 15px; }
+  .xlaunch li:last-child .xlaunch-n { background: var(--pink); color: #fff; }
+  .xlaunch small { display: block; color: rgba(255,255,255,.7); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; line-height: 1.3; }
+  .xlaunch time { display: block; font-weight: 700; font-size: 16.5px; line-height: 1.3; }
   .join-form { text-align: left; }
   .jf-fields { display: grid; gap: 12px; margin-bottom: 14px; }
   .join-form input { width: 100%; font-family: var(--sans); font-size: 16px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 15px 18px; transition: border-color .25s, background .25s; }
@@ -278,6 +303,9 @@
   .xnav.solid .xnav-link { color: var(--ink-2); }
   .xnav-link:hover { color: var(--teal); }
   .xnav-right { display: flex; align-items: center; gap: 22px; }
+  .xnav .soc a { color: rgba(255,255,255,.9); }
+  &.xsub .xnav.solid .soc a { color: var(--ink-2); }
+  .xnav .soc a:hover { color: var(--pink); }
 
   /* ── #MOV MOVEMENT ────────────────────────────────── */
   .mov { position: relative; overflow: hidden; text-align: center; padding: clamp(90px,13vw,170px) var(--pad);
@@ -350,6 +378,9 @@
     .xwm { font-size: 27px; }
     .xnav-link { display: none; }
     .xnav-cta { padding: 8px 14px; font-size: 13px; }
+    .xnav-right { gap: 10px; }
+    .xnav .soc { gap: 9px; }
+    .xnav .soc svg { width: 18px; height: 18px; }
     .xhero { min-height: 540px; }
     .xh-title { font-size: clamp(44px, 15vw, 68px); }
     .xh-sub { font-size: 16px; }
@@ -414,6 +445,8 @@
   .xpg-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px,5.6vw,76px); line-height: 1; letter-spacing: -.035em; margin: 0; max-width: 18ch; }
   .xpg-head .t2 { color: var(--teal); }
   .xpg-head .lead { color: rgba(255,255,255,.82); font-size: clamp(16.5px,1.6vw,20px); line-height: 1.55; max-width: 58ch; margin: 20px 0 0; }
+  .xpg-head .xtags { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; color: var(--pink); font-weight: 700; font-size: clamp(17px,1.7vw,22px); }
+  .xpg-head.tagged .lead { font-size: clamp(18.5px,2vw,25px); line-height: 1.45; margin-top: 16px; }
   .xpg-head .upd { color: rgba(255,255,255,.55); font-size: 14px; margin: 16px 0 0; }
 
   .xpg-body { padding: clamp(40px,6vh,72px) 0 clamp(56px,8vh,100px); background: linear-gradient(180deg, var(--teal-t) 0, #fff 360px); }
@@ -436,6 +469,26 @@
   .xcard p { color: var(--ink-2); font-size: 15.5px; line-height: 1.6; margin: 8px 0 0; }
   a.xcard { transition: transform .5s var(--spring), border-color .3s; }
   a.xcard:hover { transform: translateY(-4px); border-color: var(--teal); }
+  .xsoc-ic { display: inline-flex; color: var(--pink); margin-bottom: 12px; }
+
+  /* Updates page: videos and pictures. The pinned one is large and on top. */
+  .xmed { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 30px 60px -46px rgba(11,15,20,.45); }
+  .xmed-frame { position: relative; aspect-ratio: 16 / 9; background: #0b0f1c; }
+  .xmed.instagram .xmed-frame { aspect-ratio: 4 / 6; background: #fff; }
+  .xmed.image .xmed-frame { aspect-ratio: auto; }
+  .xmed-frame iframe, .xmed-play, .xmed-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .xmed.image img { display: block; width: 100%; height: auto; }
+  .xmed-play { padding: 0; cursor: pointer; background: none; }
+  .xmed-play img { object-fit: cover; }
+  .xmed-play span { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; box-shadow: 0 14px 30px -10px rgba(11,15,20,.6); transition: transform .4s var(--spring); }
+  .xmed-play:hover span { transform: scale(1.08); }
+  .xmed-fallback { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; }
+  .xmed figcaption { padding: 14px 18px 16px; font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .xmed-pin { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--pink-t); color: var(--pink-d); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+  .xmed.pinned { max-width: 920px; margin: 0 auto; }
+  .xmed.pinned.instagram { max-width: 460px; }
+  .xmed.pinned figcaption { font-size: 18px; }
+  .xmed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; align-items: start; margin-top: 18px; }
   .xread { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-d); }
   .xgroup + .xgroup { margin-top: clamp(40px,6vh,60px); }
   .xgroup .xcard { margin-top: 14px; }
@@ -518,3 +571,10 @@
   .v4 .story:not(.flat) .story-ch p { font-size: clamp(14px,3.9vw,20px); line-height: 1.5; margin-top: 10px; }
 }
 @media (max-width: 360px) and (min-height: 521px) { .v4 .story-intro { padding-top: 72px; } .v4 .story-intro h2 { font-size: 25px; } }
+
+/* Balloons over the plans (components/v4/Balloons.tsx): up and off the top of the screen. */
+@keyframes xballoon {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(var(--drift), -75vh) rotate(5deg); }
+  100% { transform: translate(0, -150vh) rotate(-4deg); }
+}

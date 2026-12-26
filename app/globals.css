@@ -49,6 +49,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 .badge:hover { transform: translateY(-2px); border-color: var(--pink); }
 .badge small { font-size: 11px; color: var(--muted); }
 .badge span { font-size: 15px; font-weight: 500; }
+.ftr .brand .xtm { font-family: var(--font-inter), sans-serif; font-size: .32em; font-weight: 500; vertical-align: super; margin-left: 2px; color: var(--muted); }
+.soc { display: flex; align-items: center; gap: 14px; }
+.soc a { display: inline-flex; color: inherit; transition: color .2s; }
+.soc a:hover { color: var(--pink); }
 .ftr-btm { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
 
 @media (max-width: 900px) { .ftr-in { grid-template-columns: 1fr 1fr; } }

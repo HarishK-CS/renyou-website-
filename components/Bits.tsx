@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteContent, socialList } from "@/content/live";
 import { config, policies } from "@/content/site";
 
 const paths: Record<string, React.ReactNode> = {
@@ -7,7 +8,23 @@ const paths: Record<string, React.ReactNode> = {
   flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   pin: <><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>,
   shield: <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />,
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></>,
+  facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  youtube: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" /></>,
+  x: <path fill="currentColor" stroke="none" transform="translate(2.6 2.6) scale(.78)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />,
 };
+
+// The social icons in a row, one for each account that has an address.
+export async function Social({ size = 20 }: { size?: number }) {
+  const socials = socialList((await siteContent()).social);
+  return (
+    <div className="soc">
+      {socials.map((s) => (
+        <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Renyou on ${s.name}`}><Icon name={s.icon} size={size} /></a>
+      ))}
+    </div>
+  );
+}
 
 export function Icon({ name, size = 24, sw = 1.8 }: { name: string; size?: number; sw?: number }) {
   return (
@@ -42,19 +59,21 @@ export function Footer() {
       <div className="wrap">
         <div className="ftr-in">
           <div className="co">
-            <Link href="/" className="brand q" aria-label="renyou, home">reny<b>o</b>u</Link>
+            <Link href="/" className="brand q" aria-label="renyou, home">reny<b>o</b>u<sup className="xtm" aria-hidden="true">™</sup></Link>
             <p>Every great story begins with a hello.</p>
             <p>{config.company}<br />{config.address}</p>
             <p><a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
+            <Social size={22} />
             <Badges />
           </div>
           <nav aria-label="Renyou">
-            <h4>Renyou</h4>
+            <h4>Renyou™</h4>
             <ul>
               <li><Link href="/#story">How it works</Link></li>
               <li><Link href={`/safety`}>Safety</Link></li>
               <li><Link href={`/plans`}>Plans</Link></li>
               <li><Link href={`/help`}>Help</Link></li>
+              <li><Link href={`/updates`}>Updates</Link></li>
               <li><Link href={`/contact`}>Contact</Link></li>
               <li><Link href={`/delete-account`}>Delete account</Link></li>
             </ul>

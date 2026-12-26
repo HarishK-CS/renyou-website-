@@ -6,6 +6,7 @@
 - [Help](https://renyou.in/help): questions and answers about calls, matching, Renyou Hour, plans, cities and accounts
 - [Safety](https://renyou.in/safety): how profiles are checked, reporting and blocking, what others can see
 - [Plans](https://renyou.in/plans): Free and Renyou Plus compared, top-ups
+- [Updates](https://renyou.in/updates): Renyou's videos, pictures, social accounts and press contact
 - [Policies](https://renyou.in/legal): terms, privacy, payments and data retention
 - [Delete account](https://renyou.in/delete-account): how to delete an account and its data
 - [Contact](https://renyou.in/contact): support and grievance officer

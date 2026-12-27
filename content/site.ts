@@ -34,7 +34,7 @@ export const config = {
 // The entry marked pinned: true shows large at the top of the page. With none marked, the first one does.
 export type MediaItem = { kind: "youtube" | "instagram" | "image"; url: string; title: string; pinned?: boolean; link?: string };
 export const media: MediaItem[] = [
-  { kind: "instagram", url: "https://www.instagram.com/p/DhX4GYDyiQI/", title: "Latest from Renyou™ on Instagram", pinned: true },
+  { kind: "instagram", url: "https://www.instagram.com/p/DhX4GYDyiQI/", title: "Latest from Renyou on Instagram", pinned: true },
 ];
 
 export const tagline = "Every great story begins with a hello.";
@@ -44,16 +44,16 @@ export const safety = [
   { icon: "eye", title: "Nothing personal, until you both choose", text: "No names or photos until you both choose. Your profile opens only to a match." },
   { icon: "flag", title: "Report or block, any time", text: "If something feels off, report or block the person. Our team reviews every report." },
   { icon: "pin", title: "Your city, never your location", text: "We only use the city you're in. Your exact location is never shown to anyone." },
-  { icon: "shield", title: "Adults only", text: "Renyou™ is for people aged 18 and over. We check before anyone joins a call." },
+  { icon: "shield", title: "Adults only", text: "Renyou is for people aged 18 and over. We check before anyone joins a call." },
 ] as const;
 
 export const faqs = [
-  { q: "What is Renyou™?", a: "Renyou™ is a voice-first dating app for adults in India. You start with a short voice-first call. Names and photos come later, only if you both choose." },
+  { q: "What is Renyou?", a: "Renyou is a voice-first dating app for adults in India. You start with a short voice-first call. Names and photos come later, only if you both choose." },
   { q: "What's a voice-first call?", a: "A short voice call with someone you've been matched with, where neither of you sees the other's name or photo." },
   { q: "What happens after a call?", a: "You each choose “Felt a spark” or “Not my vibe”. If you both felt a spark, you match, see each other's profiles and can chat and call." },
-  { q: "What is Renyou™ Hour?", a: "A set window when everyone in your city is on at once, for example 9 to 11 pm every night in Bengaluru." },
-  { q: "Is Renyou™ free?", a: "Yes. Free members get 5 minutes of voice-first calls every day and 30 minutes with each match. Renyou™ Plus gives you 15 minutes a day and 60 minutes with each match." },
-  { q: "Which cities is Renyou™ in?", a: "Bengaluru first, with more cities coming. Join the list and we'll tell you when Renyou™ opens near you." },
+  { q: "What is Renyou Hour?", a: "A set window when everyone in your city is on at once, for example 9 to 11 pm every night in Bengaluru." },
+  { q: "Is Renyou free?", a: "Yes. Free members get 5 minutes of voice-first calls every day and 30 minutes with each match. Renyou Plus gives you 15 minutes a day and 60 minutes with each match." },
+  { q: "Which cities is Renyou in?", a: "Bengaluru first, with more cities coming. Join the list and we'll tell you when Renyou opens near you." },
   { q: "How does verification work?", a: "Before your first call, you take a selfie with a pose and a real person checks it. You need to be 18 or over." },
   { q: "How do I delete my account?", a: "In the app, go to Settings, then Danger zone. If you can't open the app, use the form on our account deletion page." },
 ];
@@ -63,25 +63,25 @@ export const help = [
   {
     group: "The basics",
     items: [
-      { q: "What is Renyou™?", a: "Renyou™ is a voice-first dating app for adults in India. You're matched without names or photos, talk on a short voice call, and reveal who you are only when you both choose." },
-      { q: "What is a voice-first call?", a: "A voice-first call is a short call where neither person sees a name or a photo. It is how every conversation on Renyou™ starts." },
+      { q: "What is Renyou?", a: "Renyou is a voice-first dating app for adults in India. You're matched without names or photos, talk on a short voice call, and reveal who you are only when you both choose." },
+      { q: "What is a voice-first call?", a: "A voice-first call is a short call where neither person sees a name or a photo. It is how every conversation on Renyou starts." },
       { q: "How does matching work?", a: "After a voice-first call, you each choose “Felt a spark” or “Not my vibe”. If you both felt a spark, you match. Then you can see each other's profiles, chat and call." },
-      { q: "What is Renyou™ Hour?", a: "Renyou™ Hour is a set window when everyone in your city is on the app at once, for example 9 to 11 pm every night in Bengaluru. More people on together means shorter waits." },
+      { q: "What is Renyou Hour?", a: "Renyou Hour is a set window when everyone in your city is on the app at once, for example 9 to 11 pm every night in Bengaluru. More people on together means shorter waits." },
     ],
   },
   {
     group: "Joining",
     items: [
-      { q: "Who can join?", a: "Adults aged 18 and over with an Indian mobile number. Renyou™ opens city by city, starting with Bengaluru." },
+      { q: "Who can join?", a: "Adults aged 18 and over with an Indian mobile number. Renyou opens city by city, starting with Bengaluru." },
       { q: "How does verification work?", a: "A real person checks every profile. Before your first call you take a selfie with a pose, and our team checks it." },
-      { q: "Which cities is Renyou™ in?", a: "Bengaluru first, with more cities coming. Join the list and we'll let you know when Renyou™ opens near you." },
-      { q: "Which languages does Renyou™ support?", a: "English at launch. Hindi and Kannada are planned." },
+      { q: "Which cities is Renyou in?", a: "Bengaluru first, with more cities coming. Join the list and we'll let you know when Renyou opens near you." },
+      { q: "Which languages does Renyou support?", a: "English at launch. Hindi and Kannada are planned." },
     ],
   },
   {
     group: "Plans and payments",
     items: [
-      { q: "What does Renyou™ cost?", a: "Renyou™ is free to use. Free members get 5 minutes of voice-first calls every day and 30 minutes with each match. Renyou™ Plus gives 15 minutes a day and 60 minutes with each match. Prices include GST." },
+      { q: "What does Renyou cost?", a: "Renyou is free to use. Free members get 5 minutes of voice-first calls every day and 30 minutes with each match. Renyou Plus gives 15 minutes a day and 60 minutes with each match. Prices include GST." },
       { q: "What are top-ups?", a: "Top-ups add extra minutes: 5, 15 or 30 minutes. Each top-up shows how long you have to use it before you buy." },
       { q: "How do refunds work?", a: "Refunds follow our Subscription, Cancellation and Refund policy. Write to support@renyou.in and we'll help." },
     ],

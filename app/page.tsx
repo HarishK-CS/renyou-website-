@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon, Social } from "@/components/Bits";
+import { Icon, Social, storeIcons } from "@/components/Bits";
 import Faq from "@/components/Faq";
 import BetaForm from "@/components/v4/BetaForm";
 import LaunchDates from "@/components/v4/LaunchDates";
@@ -24,8 +24,8 @@ const HERO_PHOTO = "https://images.pexels.com/photos/34969461/pexels-photo-34969
 const PAIR_PHOTO = "https://images.pexels.com/photos/16756653/pexels-photo-16756653/free-photo-of-photo-of-a-laughing-couple-sitting-in-a-cafe.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 const stores = [
-  { name: "App Store", label: "Coming soon on the App Store", icon: "M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6 1.2 0 1.5.6 2.5.6s1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3-.1 0-2.1-.8-2.1-3.1zM14.6 6.2c.5-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.7-.4 2.3-1.1z" },
-  { name: "Google Play", label: "Coming soon on Google Play", icon: "M4.3 3.1c-.3.2-.5.6-.5 1.1v15.6c0 .5.2.9.5 1.1l8.5-8.9L4.3 3.1zm10 9.8l2.4 2.5-9.9 5.7 7.5-8.2zm3.6-3.8l2.3 1.3c.7.4.7 1.6 0 2l-2.3 1.3-2.7-2.8 2.7-2.8zM6.4 3.2l9.9 5.7-2.4 2.5-7.5-8.2z" },
+  { name: "App Store", label: "Coming soon on the App Store", icon: storeIcons["App Store"] },
+  { name: "Google Play", label: "Coming soon on Google Play", icon: storeIcons["Google Play"] },
 ];
 
 const blocks = [
@@ -35,12 +35,12 @@ const blocks = [
 ];
 
 // Hashtags for the two marquee rows; "solid" ones are filled white.
-const tagsA = ["#MOV", "#MeetOnVoice", "#RenyouMOV", "#TalkFirst", "#NoSwipe", "#VoiceFirst", "#RealConnections", "#HelloOnVoice"];
-const tagsB = ["#JustTalk", "#VoiceOverPhotos", "#MadeToConnect", "#KindnessCounts", "#Renyou"];
+const tagsA = ["#voicefirst", "#renyou", "#hello", "#MOV", "#MeetOnVoice", "#RenyouMOV", "#TalkFirst", "#NoSwipe", "#RealConnections", "#HelloOnVoice"];
+const tagsB = ["#JustTalk", "#VoiceOverPhotos", "#MadeToConnect", "#KindnessCounts"];
 const solid = new Set(["#MOV", "#TalkFirst", "#RealConnections", "#JustTalk", "#KindnessCounts"]);
 
 const movSteps = [
-  { title: "Talk on Renyou™", text: "Tap once and meet someone real on a live voice call, in seconds." },
+  { title: "Talk on Renyou", text: "Tap once and meet someone real on a live voice call, in seconds." },
   { title: "Share your hello", text: "Loved a conversation? Post the moment, and how it made you feel." },
   { title: "Tag it #MOV", text: "Add #MOV so others can find the movement and start meeting on voice too." },
 ];
@@ -138,7 +138,7 @@ export default async function V4() {
       <section className="xplans" id="plans">
         <div className="wrap">
           <h2 className="rin">Start free. <span className="t2">Talk longer with Plus.</span></h2>
-          <p className="sub rin">Renyou™ is free to use. Upgrade to Renyou™ Plus and keep the conversations going.</p>
+          <p className="sub rin">Renyou is free to use. Upgrade to Renyou Plus and keep the conversations going.</p>
           <PlanGrid />
         </div>
       </section>
@@ -173,12 +173,12 @@ export default async function V4() {
         <div className="join-inner">
           <div className="xjoin-copy">
             <h2>Meet on <span className="t2">voice.</span></h2>
-            <p className="lead">Join the paid beta and be first in line when Renyou™ launches on iPhone and Android, starting in Bengaluru. Real access, real say, real pay.</p>
+            <p className="lead">Join the paid beta and be first in line when Renyou launches on iPhone and Android, starting in Bengaluru. Real access, real say, real pay.</p>
             <LaunchDates />
           </div>
           <div className="join-card">
             <BetaForm />
-            <p className="jf-fine">We will only use your details to reach out about the Renyou™ beta. No spam, ever.</p>
+            <p className="jf-fine">We will only use your details to reach out about the Renyou beta. No spam, ever.</p>
           </div>
         </div>
       </section>

@@ -34,6 +34,12 @@ export function Icon({ name, size = 24, sw = 1.8 }: { name: string; size?: numbe
   );
 }
 
+// The store marks, drawn in a 24 by 24 box.
+export const storeIcons: Record<string, string> = {
+  "App Store": "M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6 1.2 0 1.5.6 2.5.6s1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3-.1 0-2.1-.8-2.1-3.1zM14.6 6.2c.5-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.7-.4 2.3-1.1z",
+  "Google Play": "M4.3 3.1c-.3.2-.5.6-.5 1.1v15.6c0 .5.2.9.5 1.1l8.5-8.9L4.3 3.1zm10 9.8l2.4 2.5-9.9 5.7 7.5-8.2zm3.6-3.8l2.3 1.3c.7.4.7 1.6 0 2l-2.3 1.3-2.7-2.8 2.7-2.8zM6.4 3.2l9.9 5.7-2.4 2.5-7.5-8.2z",
+};
+
 export function Badges() {
   const live = config.launch === "live";
   const items = [
@@ -44,9 +50,9 @@ export function Badges() {
     <div className="badges">
       {items.map((b) =>
         live && b.href ? (
-          <a key={b.store} className="badge" href={b.href} aria-label={`${b.top} ${b.store}`}><small>{b.top}</small><span>{b.store}</span></a>
+          <a key={b.store} className="badge" href={b.href} aria-label={`${b.top} ${b.store}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={storeIcons[b.store]} /></svg><div><small>{b.top}</small><span>{b.store}</span></div></a>
         ) : (
-          <div key={b.store} className="badge" role="img" aria-label={`Renyou on ${b.store}, coming soon`}><small>{b.top}</small><span>{b.store}</span></div>
+          <div key={b.store} className="badge" role="img" aria-label={`Renyou on ${b.store}, coming soon`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={storeIcons[b.store]} /></svg><div><small>{b.top}</small><span>{b.store}</span></div></div>
         )
       )}
     </div>
@@ -59,15 +65,15 @@ export function Footer() {
       <div className="wrap">
         <div className="ftr-in">
           <div className="co">
-            <Link href="/" className="brand q" aria-label="renyou, home">reny<b>o</b>u<sup className="xtm" aria-hidden="true">™</sup></Link>
-            <p>Every great story begins with a hello.</p>
+            <Link href="/" className="brand q" aria-label="renyou, home"><img src="/brand/renyou-logo.png" alt="" width={766} height={205} /><sup className="xtm" aria-hidden="true">™</sup></Link>
+            <p className="tagline">Every great story begins with a hello.</p>
             <p>{config.company}<br />{config.address}</p>
             <p><a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
             <Social size={22} />
             <Badges />
           </div>
           <nav aria-label="Renyou">
-            <h4>Renyou™</h4>
+            <h4>Renyou</h4>
             <ul>
               <li><Link href="/#story">How it works</Link></li>
               <li><Link href={`/safety`}>Safety</Link></li>

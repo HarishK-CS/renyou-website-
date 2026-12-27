@@ -7,9 +7,9 @@ import { config } from "@/content/site";
 export const metadata = subMeta("Updates", "The latest videos and pictures from Renyou, our social accounts, and how to reach us for press and media questions.", "/updates");
 
 const text: Record<string, string> = {
-  Instagram: "Moments from the #MOV movement and life at Renyou™.",
-  Facebook: "News, stories and the Renyou™ community.",
-  YouTube: "Films, stories and how Renyou™ works.",
+  Instagram: "Moments from the #MOV movement and life at Renyou.",
+  Facebook: "News, stories and the Renyou community.",
+  YouTube: "Films, stories and how Renyou works.",
   X: "News and updates as they happen.",
 };
 
@@ -20,7 +20,7 @@ export default async function V4Media() {
   const top = media.find((m) => m.pinned) ?? media[0];
   const rest = media.filter((m) => m !== top);
   return (
-    <Shell eyebrow="Updates" title="Follow the" accent="movement." tags={["voicefirst", "renyou", "hello"]} lead="The latest from Renyou™: videos, pictures and where to find us on social media.">
+    <Shell eyebrow="Updates" title="Follow the" accent="movement." tags={["voicefirst", "renyou", "hello"]} lead="The latest from Renyou: videos, pictures and where to find us on social media.">
       <div className="xpg-body">
         {top && (
           <div className="wrap">

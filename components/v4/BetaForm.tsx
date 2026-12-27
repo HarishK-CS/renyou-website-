@@ -4,10 +4,9 @@
 // server, never by this page. Each field is checked when you leave it and again when you send.
 import { useEffect, useRef, useState } from "react";
 
-// The Renyou server (Firebase). Set NEXT_PUBLIC_RENYOU_API to point somewhere else.
-const API = (process.env.NEXT_PUBLIC_RENYOU_API || "https://asia-south1-renyou-app.cloudfunctions.net/renyouApi").replace(/\/$/, "");
 // The "not a robot" check (Cloudflare Turnstile). With no site key set, the form has no check and
-// sends no proof; the server only asks for one when its own switch is on.
+// sends no proof. The proof is checked by this website's own server (app/api/beta/[step]/route.ts),
+// which then passes the request on to the Renyou server.
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const TURNSTILE_JS = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const SORRY = "Something went wrong on our side. Please try again in a moment.";
@@ -25,10 +24,10 @@ function checkEmail(v: string) {
   return "";
 }
 
-/** Sends JSON to the server. Gives back its answer, or the plain message it refused with. */
+/** Sends JSON to this website's server. Gives back its answer, or the plain message it refused with. */
 async function send(path: string, body: unknown): Promise<{ ok: boolean; data: any; message: string }> {
   try {
-    const r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
     return { ok: r.ok, data, message: typeof data?.detail === "string" && r.status < 500 ? data.detail : SORRY };
   } catch {

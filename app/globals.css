@@ -41,14 +41,18 @@ img, svg, canvas { display: block; max-width: 100%; }
 .ftr li a { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; text-decoration: none; }
 .ftr li a:hover { color: var(--pink); }
 .ftr .co { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.ftr .co .tagline { font-size: 18px; color: #fff; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 40px; line-height: 1; letter-spacing: -0.5px; color: var(--pink); }
 /* The "o" of the wordmark has its own colour, as on renyou.in. */
-.brand b { font-weight: inherit; color: var(--o); }
+.brand img { height: 40px; width: auto; display: block; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.badge { flex: 1 1 140px; max-width: 200px; min-height: 48px; padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; display: flex; flex-direction: column; justify-content: center; line-height: 1.2; transition: transform 0.25s var(--ease), border-color 0.25s; }
+.badge { flex: 0 1 auto; white-space: nowrap; min-height: 48px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; display: flex; align-items: center; gap: 8px; line-height: 1.2; transition: transform 0.25s var(--ease), border-color 0.25s; }
+.badge svg { width: 22px; height: 22px; flex: none; fill: #fff; }
+.badge div { display: flex; flex-direction: column; }
 .badge:hover { transform: translateY(-2px); border-color: var(--pink); }
 .badge small { font-size: 11px; color: var(--muted); }
 .badge span { font-size: 15px; font-weight: 500; }
+.ftr .brand { align-items: flex-start; }
 .ftr .brand .xtm { font-family: var(--font-inter), sans-serif; font-size: .32em; font-weight: 500; vertical-align: super; margin-left: 2px; color: var(--muted); }
 .soc { display: flex; align-items: center; gap: 14px; }
 .soc a { display: inline-flex; color: inherit; transition: color .2s; }

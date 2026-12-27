@@ -22,7 +22,7 @@ export default function V4Safety() {
         </div>
         <div className="wrap xpg-narrow xprose rin">
           <h2>Before your first call</h2>
-          <p>You take a selfie with a pose we show you. A real person on our team checks it before you can join a call. Renyou™ is for adults aged 18 and over, with an Indian mobile number.</p>
+          <p>You take a selfie with a pose we show you. A real person on our team checks it before you can join a call. Renyou is for adults aged 18 and over, with an Indian mobile number.</p>
           <h2>During a call</h2>
           <p>A voice-first call shows no names and no photos. You can end a call at any moment, and you can report or block the person from the call screen.</p>
           <h2>After a call</h2>

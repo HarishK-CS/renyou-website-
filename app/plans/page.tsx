@@ -8,7 +8,7 @@ export const metadata = subMeta("Plans", "Renyou is free to use. Free members ge
 export default function V4Plans() {
   const { free, plus, topUps } = config.plans;
   return (
-    <Shell eyebrow="Plans" title="Start free." accent="Talk longer with Plus." lead={`Free members get ${free.blindMinutes} minutes of voice-first calls every day and ${free.matchMinutes} minutes with each match. Renyou™ Plus gives you ${plus.blindMinutes} minutes a day and ${plus.matchMinutes} minutes with each match.`} updated={config.lastUpdated}>
+    <Shell eyebrow="Plans" title="Start free." accent="Talk longer with Plus." lead={`Free members get ${free.blindMinutes} minutes of voice-first calls every day and ${free.matchMinutes} minutes with each match. Renyou Plus gives you ${plus.blindMinutes} minutes a day and ${plus.matchMinutes} minutes with each match.`} updated={config.lastUpdated}>
       <section className="xplans">
         <div className="wrap"><PlanGrid /></div>
       </section>
@@ -16,7 +16,7 @@ export default function V4Plans() {
         <div className="wrap xpg-narrow">
           <div className="xtable-wrap rin">
             <table className="xtable">
-              <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Renyou™ Plus</th></tr></thead>
+              <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Renyou Plus</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Voice-first calls every day</th><td>{free.blindMinutes} min</td><td>{plus.blindMinutes} min</td></tr>
                 <tr><th scope="row">Time with each match</th><td>{free.matchMinutes} min</td><td>{plus.matchMinutes} min</td></tr>
@@ -28,7 +28,7 @@ export default function V4Plans() {
             <h2>Top-ups</h2>
             <p>Need a little longer? Top-ups add extra minutes to your calls, in packs of {topUps.slice(0, -1).join(", ")} or {topUps[topUps.length - 1]} minutes.</p>
             <h2>Buying and refunds</h2>
-            <p>You buy Renyou™ Plus and top-ups in the app. Refunds follow our <Link href="/legal/subscription-cancellation-and-refund">Subscription, Cancellation and Refund</Link> policy.</p>
+            <p>You buy Renyou Plus and top-ups in the app. Refunds follow our <Link href="/legal/subscription-cancellation-and-refund">Subscription, Cancellation and Refund</Link> policy.</p>
           </div>
         </div>
       </div>

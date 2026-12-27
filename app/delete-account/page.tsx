@@ -5,12 +5,12 @@ export const metadata = subMeta("Delete your account", "How to delete your Renyo
 
 export default function V4DeleteAccount() {
   return (
-    <Shell eyebrow="Your account" title="Delete your" accent="account." lead="You can delete your Renyou™ account and your data at any time. Here is how, and what happens next.">
+    <Shell eyebrow="Your account" title="Delete your" accent="account." lead="You can delete your Renyou account and your data at any time. Here is how, and what happens next.">
       <div className="xpg-body">
         <div className="wrap xpg-narrow xprose rin">
           <h2>In the app</h2>
           <ul>
-            <li>Open Renyou™ and go to Settings.</li>
+            <li>Open Renyou and go to Settings.</li>
             <li>Open Danger zone and choose Delete account.</li>
             <li>Confirm with the code we send to your mobile number.</li>
           </ul>

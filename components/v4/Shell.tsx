@@ -51,7 +51,7 @@ export default function Shell({ eyebrow, title, accent, tags, lead, updated, chi
       <section className="xpg-cta">
         <div className="wrap">
           <h2>Meet on <span className="t2">voice.</span></h2>
-          <p>Join the beta and be first in line when Renyou™ launches.</p>
+          <p>Join the beta and be first in line when Renyou launches.</p>
           <Link href="/#join" className="xbtn btn-primary">Get early access</Link>
         </div>
       </section>

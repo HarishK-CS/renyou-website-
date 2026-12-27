@@ -8,7 +8,7 @@ export const steps: { title: string; text: string }[] = [
   { title: "Talk instantly", text: "Tap once and you are on a real call in seconds. Someone is always ready, day or night." },
   { title: "Stay private", text: "Your photos and name stay private until you both connect. You are just a voice at first, and you reveal more one step at a time, only when you want to." },
   { title: "Trust you can see", text: "Every kind call lifts your trust score, and unlocks more. Being decent is the whole point here." },
-  { title: "Free to talk", text: `${free.blindMinutes} minutes of voice-first calls every day, free. Renyou™ Plus gives you ${plus.blindMinutes} minutes a day and ${plus.matchMinutes} with each match, from ₹${plus.price} a ${plus.period}.` },
+  { title: "Free to talk", text: `${free.blindMinutes} minutes of voice-first calls every day, free. Renyou Plus gives you ${plus.blindMinutes} minutes a day and ${plus.matchMinutes} with each match, from ₹${plus.price} a ${plus.period}.` },
 ];
 
 export function drawScreen(i: number, font: string) {

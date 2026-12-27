@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Social } from "@/components/Bits";
+import { share } from "@/content/site";
 import V4Fx from "./V4Fx";
 import { jakarta } from "./font";
 import "@/app/v4.css";
@@ -16,7 +17,7 @@ const links = [
 
 // Title, description and address for a sub-page.
 export function subMeta(title: string, description: string, canonical: string): Metadata {
-  return { title: { absolute: `${title} · Renyou` }, description, alternates: { canonical }, icons: { icon: "/favicon.svg" } };
+  return { title: { absolute: `${title} · Renyou` }, description, alternates: { canonical }, icons: { icon: "/favicon.svg" }, ...share(`${title} · Renyou`, description, canonical) };
 }
 
 type Props = { eyebrow: string; title: string; accent?: string; tags?: string[]; lead?: string; updated?: string; children: React.ReactNode };

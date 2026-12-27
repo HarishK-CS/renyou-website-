@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Quicksand } from "next/font/google";
 import { Footer } from "@/components/Bits";
 import { siteContent } from "@/content/live";
-import { config, tagline } from "@/content/site";
+import { config, share, tagline } from "@/content/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });
@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Renyou: voice-first dating in India", template: "%s | Renyou" },
   description: "Renyou is a voice-first dating app for India. Start with a short voice-first call. No names or photos until you both choose.",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Renyou", locale: "en_IN", title: "Renyou: voice-first dating in India", description: tagline },
-  twitter: { card: "summary_large_image" },
+  ...share("Renyou: voice-first dating in India", tagline, "/"),
   icons: { icon: "/brand/renyou-app-icon-1024.png" },
 };
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#C93A5E" }, { media: "(prefers-color-scheme: dark)", color: "#0E0E12" }] };

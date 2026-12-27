@@ -39,6 +39,16 @@ export const media: MediaItem[] = [
 
 export const tagline = "Every great story begins with a hello.";
 
+// What a link to a page shows when it is shared: its own title, text and address, and the share picture.
+// A page's share settings replace the layout's whole, so every field is given here.
+export const share = (title: string, description: string, path: string) => ({
+  openGraph: {
+    type: "website" as const, siteName: "Renyou", locale: "en_IN", title, description, url: path,
+    images: [{ url: "/brand/renyou-share.png", width: 1200, height: 630, alt: `Renyou. ${tagline}` }],
+  },
+  twitter: { card: "summary_large_image" as const, title, description, images: ["/brand/renyou-share.png"] },
+});
+
 export const safety = [
   { icon: "check", title: "Every profile checked by a person", text: "Before your first call, you take a selfie with a pose and a real person checks it." },
   { icon: "eye", title: "Nothing personal, until you both choose", text: "No names or photos until you both choose. Your profile opens only to a match." },

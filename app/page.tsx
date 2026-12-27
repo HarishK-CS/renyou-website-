@@ -9,7 +9,7 @@ import Story from "@/components/v4/Story";
 import V4Fx from "@/components/v4/V4Fx";
 import { jakarta } from "@/components/v4/font";
 import { siteContent } from "@/content/live";
-import { faqs, safety } from "@/content/site";
+import { faqs, safety, share, tagline } from "@/content/site";
 import "./v4.css";
 
 export const metadata: Metadata = {
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description: "Renyou is a voice-first way to meet people in India. A real conversation first, then whatever it is meant to be. No swiping, no waiting.",
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.svg" },
+  ...share("Renyou · Meet on voice", tagline, "/"),
 };
 
 const LOGO = "/brand/renyou-logo.png";

@@ -50,6 +50,7 @@ export default function BetaForm() {
   // The check runs by itself and shows nothing unless Cloudflare wants the person to tick a box.
   // Each proof works once, so a new one is asked for after every send.
   const [proof, setProof] = useState("");
+  const [asking, setAsking] = useState(false); // Cloudflare is showing its tick box
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   useEffect(() => {
@@ -58,8 +59,9 @@ export default function BetaForm() {
     const draw = () => {
       const ts = (window as any).turnstile;
       if (gone || !ts || !box.current || widget.current !== null) return;
-      widget.current = ts.render(box.current, { sitekey: SITE_KEY, theme: "dark", appearance: "interaction-only", callback: (t: string) => setProof(t),
-        "expired-callback": () => setProof(""), "error-callback": () => setProof("") });
+      widget.current = ts.render(box.current, { sitekey: SITE_KEY, theme: "dark", size: "flexible", appearance: "interaction-only", callback: (t: string) => setProof(t),
+        "expired-callback": () => setProof(""), "error-callback": () => setProof(""),
+        "before-interactive-callback": () => setAsking(true), "after-interactive-callback": () => setAsking(false) });
     };
     if ((window as any).turnstile) draw();
     else {
@@ -81,7 +83,7 @@ export default function BetaForm() {
 
   /** Asks the server to save the person and email them a code. */
   async function join() {
-    if (SITE_KEY && !proof) { setFailed("Still checking you're not a robot. Please try again in a few seconds."); return; }
+    if (SITE_KEY && !proof) { setFailed(asking ? "Please tick the box above to continue." : "Still checking you're not a robot. Please try again in a few seconds."); return; }
     setBusy(true); setFailed("");
     const r = await send("/api/beta/join", { name: name.trim(), email: mail, source: "mov-landing", website: trap, captcha: proof });
     setBusy(false);
@@ -138,7 +140,12 @@ export default function BetaForm() {
           <p>We onboard beta users in small batches. As soon as a spot opens in your city, we will reach out. Batches are filling fast, so keep an eye on your inbox.</p>
         </div>
       </div>
-      {SITE_KEY ? <div className={`jf-robot ${step === "done" ? "hidden" : ""}`} ref={box} /> : null}
+      {SITE_KEY ? (
+        <div className={`jf-robot ${step === "done" ? "hidden" : ""} ${asking ? "show" : ""}`}>
+          <p>One quick check first</p>
+          <div className="jf-robot-box" ref={box} />
+        </div>
+      ) : null}
       <p className="jf-err" role="alert">{errs.name || errs.email || failed}</p>
     </form>
   );

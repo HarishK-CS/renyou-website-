@@ -259,7 +259,13 @@
   .xlaunch li:last-child .xlaunch-n { background: var(--pink); color: #fff; }
   .xlaunch small { display: block; color: rgba(255,255,255,.7); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; line-height: 1.3; }
   .xlaunch time { display: block; font-weight: 700; font-size: 16.5px; line-height: 1.3; }
-  .join-form { text-align: left; }
+  /* One column. A step's own parts line up in it, so the robot check can sit between the fields and the button. */
+  .join-form { text-align: left; display: flex; flex-direction: column; }
+  .jf-step:not(.hidden) { display: contents; }
+  .jf-fields, .jf-done { order: 1; }
+  .jf-submit { order: 3; }
+  .jf-links { order: 4; }
+  .jf-err { order: 5; }
   .jf-fields { display: grid; gap: 12px; margin-bottom: 14px; }
   .join-form input { width: 100%; font-family: var(--sans); font-size: 16px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 15px 18px; transition: border-color .25s, background .25s; }
   .join-form input::placeholder { color: rgba(255,255,255,.5); }
@@ -282,9 +288,17 @@
   .jf-links { display: flex; gap: 6px 22px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
   .jf-links button { background: none; border: 0; padding: 6px 2px; min-height: 44px; color: rgba(255,255,255,.78); font: inherit; font-size: 14.5px; text-decoration: underline; cursor: pointer; }
   .jf-links button:disabled { opacity: .55; cursor: default; text-decoration: none; }
-  /* The "not a robot" check: takes no room unless it has something to show. */
-  .jf-robot { display: flex; justify-content: center; margin-top: 12px; }
+  /* The "not a robot" check, between the fields and the button: takes no room unless Cloudflare
+     shows its tick box, and then it is as wide as the fields with the same rounded corners. */
+  .jf-robot { order: 2; }
   .jf-robot.hidden { display: none; }
+  .jf-robot p { display: none; margin: 0 0 8px; color: rgba(255,255,255,.78); font-size: 14.5px; }
+  .jf-robot.show { margin: 2px 0 14px; }
+  .jf-robot.show p { display: block; }
+  .jf-robot-box { border-radius: 14px; overflow: hidden; line-height: 0; }
+  /* Cloudflare's box is never narrower than 300px: on small phones it is shown a little smaller to fit. */
+  @media (max-width: 379px) { .jf-robot-box { zoom: .9; } }
+  @media (max-width: 347px) { .jf-robot-box { zoom: .78; } }
 
   /* progress bar */
   .xprogress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 70; background: linear-gradient(90deg, var(--teal), var(--pink)); }

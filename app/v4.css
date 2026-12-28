@@ -451,6 +451,8 @@
 
   .xpg-head { position: relative; overflow: hidden; padding: clamp(116px,17vh,170px) 0 clamp(44px,7vh,76px); background: radial-gradient(120% 120% at 50% 0%, #123a3f 0%, #0b0f1c 60%); color: #fff; }
   .xpg-head .xh-eyebrow { margin-bottom: 22px; }
+  .xpg-head .xpg-back { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 0 0 18px; padding: 8px 0; font-weight: 700; font-size: 15px; color: rgba(255,255,255,.85); transition: color .3s; }
+  .xpg-head .xpg-back:hover { color: var(--pink); }
   .xpg-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px,5.6vw,76px); line-height: 1; letter-spacing: -.035em; margin: 0; max-width: 18ch; }
   .xpg-head .t2 { color: var(--teal); }
   .xpg-head .lead { color: rgba(255,255,255,.82); font-size: clamp(16.5px,1.6vw,20px); line-height: 1.55; max-width: 58ch; margin: 20px 0 0; }

@@ -10,6 +10,7 @@ import "@/app/v4.css";
 
 const LOGO = "/brand/renyou-logo.png";
 const links = [
+  { href: "/", label: "Home" },
   { href: "/safety", label: "Safety" },
   { href: "/plans", label: "Plans" },
   { href: "/help", label: "Help" },
@@ -39,6 +40,7 @@ export default function Shell({ eyebrow, title, accent, tags, lead, updated, chi
 
       <section className={tags ? "xpg-head tagged" : "xpg-head"} id="top">
         <div className="wrap">
+          <Link href="/" className="xpg-back"><span aria-hidden="true">←</span> Home</Link>
           <span className="xh-eyebrow"><span className="dot" /> {eyebrow}</span>
           <h1>{title}{accent && <> <span className="t2">{accent}</span></>}</h1>
           {tags && <p className="xtags">{tags.map((t) => <span key={t}>#{t}</span>)}</p>}
